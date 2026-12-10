@@ -978,6 +978,7 @@ if(location.hash && TOOLS.some(t=>'#'+t.id===location.hash)){
   if(ta){ ta.value=pm; history.replaceState(null,'',location.pathname+location.hash); toast('Texto traído de Capitexto'); }
 }
 if(LS.get('novedad','')!==NOVEDAD.v){ $('#mNovTxt').textContent=NOVEDAD.txt; setTimeout(()=>abrirModal('#mNovedad'),700); LS.set('novedad',NOVEDAD.v); }
+window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(TOOLS.some(t=>t.id===id) && (!actual||actual.id!==id)) abrir(id); });
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
