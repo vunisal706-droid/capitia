@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CapitIA · Herramientas de IA del CEIP Capitulaciones</title>
+<meta name="description" content="CapitIA: herramientas de inteligencia artificial para el profesorado del CEIP Capitulaciones de Santa Fe.">
+<meta name="theme-color" content="#eef2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CapitIA">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>const ICONOS={"accessibility": "<circle cx=\"16\" cy=\"4\" r=\"1\" /> <path d=\"m18 19 1-7-6 1\" /> <path d=\"m5 8 3-3 5.5 3-2.36 3.5\" /> <path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\" /> <path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\" />", "app-window": "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /> <path d=\"M10 4v4\" /> <path d=\"M2 8h20\" /> <path d=\"M6 4v4\" />", "atom": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z\" /> <path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "book-open-text": "<path d=\"M12 7v14\" /> <path d=\"M16 12h2\" /> <path d=\"M16 8h2\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /> <path d=\"M6 12h2\" /> <path d=\"M6 8h2\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-range": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M16 2v4\" /> <path d=\"M3 10h18\" /> <path d=\"M8 2v4\" /> <path d=\"M17 14h-6\" /> <path d=\"M13 18H7\" /> <path d=\"M7 14h.01\" /> <path d=\"M17 18h.01\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "clapperboard": "<path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\" /> <path d=\"m6.2 5.3 3.1 3.9\" /> <path d=\"m12.4 3.4 3.1 4\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\" />", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />", "clipboard-pen": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5\" /> <path d=\"M4 13.5V6a2 2 0 0 1 2-2h2\" /> <path d=\"M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "flask-conical": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" /> <path d=\"M6.453 15h11.094\" /> <path d=\"M8.5 2h7\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "hand-heart": "<path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 15 6 6\" /> <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "heart-handshake": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /> <path d=\"m18 15-2-2\" /> <path d=\"m15 18-2-2\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "life-buoy": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "list-tree": "<path d=\"M21 12h-8\" /> <path d=\"M21 6H8\" /> <path d=\"M21 18h-8\" /> <path d=\"M3 6v4c0 1.1.9 2 2 2h3\" /> <path d=\"M3 10v6c0 1.1.9 2 2 2h3\" />", "message-circle-heart": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <path d=\"M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7\" />", "message-circle-question": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /> <path d=\"M4 3h.01\" /> <path d=\"M22 8h.01\" /> <path d=\"M15 2h.01\" /> <path d=\"M22 20h.01\" /> <path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /> <path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /> <path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /> <path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" /> <path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" /> <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "search-x": "<path d=\"m13.5 8.5-5 5\" /> <path d=\"m8.5 8.5 5 5\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "spell-check": "<path d=\"m6 16 6-12 6 12\" /> <path d=\"M8 12h8\" /> <path d=\"m16 20 2 2 4-4\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "table-2": "<path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\" />", "text": "<path d=\"M17 6.1H3\" /> <path d=\"M21 12.1H3\" /> <path d=\"M15.1 18H3\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />", "wand-sparkles": "<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" /> <path d=\"m14 7 3 3\" /> <path d=\"M5 6v4\" /> <path d=\"M19 14v4\" /> <path d=\"M10 2v2\" /> <path d=\"M7 8H3\" /> <path d=\"M21 16h-4\" /> <path d=\"M11 3H9\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
+window.lucide={createIcons(){document.querySelectorAll('i[data-lucide]').forEach(el=>{const n=el.getAttribute('data-lucide');const p=ICONOS[n];if(!p)return;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.setAttribute('data-lucide',n);if(el.getAttribute('class'))s.setAttribute('class',el.getAttribute('class'));if(el.getAttribute('style'))s.setAttribute('style',el.getAttribute('style'));s.innerHTML=p;el.replaceWith(s);});}};</script>
+<style>
+:root{
+  --navy:#0b1f4d; --ink:#1e293b; --muted:#5b6478; --line:#e3e8f4;
+  --surface:rgba(255,255,255,.82); --surface-solid:#fff;
+  --brand:#2952e3; --brand-dark:#1d3fbf; --brand-2:#7c3aed; --brand-3:#db2777;
+  --ok:#15803d; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --sh-card:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(30,41,90,.18);
+  --sh-lift:0 2px 4px rgba(15,23,42,.06),0 18px 40px -16px rgba(30,41,90,.30);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:#f5f7ff;min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+[data-lucide]{width:20px;height:20px;stroke-width:2}
+
+/* ===== Fondo animado (claro) + red de puntos ===== */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,#f7f8ff 0%,#f3f6ff 60%,#fbf7ff 100%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:flota 26s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-12vw;background:#bfd3ff}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:6vh;background:#e4d4ff;animation-duration:32s}
+.aurora i:nth-child(3){width:36vw;height:36vw;left:30vw;bottom:-14vw;background:#c9f2e6;animation-duration:38s}
+.aurora i:nth-child(4){width:28vw;height:28vw;right:20vw;bottom:10vh;background:#ffd9ea;opacity:.4;animation-duration:44s}
+@keyframes flota{0%{transform:translate(0,0) scale(1);filter:blur(70px) hue-rotate(0deg)}100%{transform:translate(6vw,4vh) scale(1.15);filter:blur(80px) hue-rotate(40deg)}}
+.puntos{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(41,82,227,.16) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+
+/* ===== Cabecera ===== */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:rgba(247,248,255,.72);border-bottom:1px solid rgba(227,232,244,.8)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca img{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 16px -6px rgba(29,63,191,.55);flex-shrink:0}
+.marca-txt{min-width:0}
+.wordmark{font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:-.02em;color:var(--navy);line-height:1}
+.wordmark b{font-weight:800;background:linear-gradient(100deg,#2952e3,#7c3aed,#db2777,#2952e3);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 8s linear infinite}
+@keyframes brillo{to{background-position:300% 0}}
+.marca small{display:block;font-size:.76rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-acc{margin-left:auto;display:flex;gap:8px}
+.btn-top{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.88rem;color:var(--navy);box-shadow:0 1px 2px rgba(15,23,42,.04);transition:transform .12s,box-shadow .2s,border-color .2s}
+.btn-top:hover{border-color:#c7d2fe;box-shadow:0 6px 16px -10px rgba(41,82,227,.5)}
+.btn-top:active{transform:scale(.97)}
+.btn-top [data-lucide]{width:18px;height:18px;color:var(--brand)}
+
+/* ===== Hero ===== */
+main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:42px 0 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--brand);box-shadow:var(--sh-card)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}
+.hero h1{font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.035em;color:var(--navy);margin:16px 0 12px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#2952e3 10%,#7c3aed 60%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;color:var(--muted);max-width:56ch}
+.pasos{display:grid;gap:10px}
+.paso{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-card);backdrop-filter:blur(8px)}
+.paso b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#2952e3,#7c3aed)}
+.paso:nth-child(2) b{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.paso:nth-child(3) b{background:linear-gradient(135deg,#0d9488,#2952e3)}
+.paso span{font-size:.9rem;font-weight:600;color:var(--ink)}
+.paso span small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+
+/* ===== Buscador ===== */
+.buscador{position:relative;margin:8px 0 16px}
+.buscador [data-lucide]{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--brand)}
+.buscador input{width:100%;height:60px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.92);padding:0 70px 0 52px;font-size:1.05rem;font-weight:500;box-shadow:0 10px 30px -18px rgba(41,82,227,.45);transition:border-color .2s,box-shadow .2s}
+.buscador input::placeholder{color:#5f6880}
+.buscador input:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 5px rgba(99,102,241,.14),0 10px 30px -18px rgba(41,82,227,.5)}
+.buscador kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:2px 8px;background:#fff}
+
+/* ===== Pestañas ===== */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:65px;z-index:20;margin:0 -20px;padding-left:20px;padding-right:20px;background:linear-gradient(180deg,rgba(245,247,255,.95) 70%,rgba(245,247,255,0))}
+.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.88rem;color:var(--ink);transition:all .18s}
+.tab .n{font-size:.72rem;font-weight:800;color:var(--muted);background:#f1f4fb;border-radius:99px;padding:1px 7px}
+.tab .c{width:9px;height:9px;border-radius:50%}
+.tab:hover{border-color:#c7d2fe}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 20px -10px rgba(11,31,77,.6)}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+
+/* ===== Secciones y tarjetas ===== */
+.seccion{margin-top:26px;animation:sube .35s ease both}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px -10px var(--cc)}
+.sec-ic [data-lucide]{width:20px;height:20px}
+.sec-h h2{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;color:var(--navy);font-weight:800}
+.sec-h p{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
+.card{position:relative;border-radius:var(--r-lg);background:var(--surface);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh-card);backdrop-filter:blur(10px);transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cc);opacity:.85}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift)}
+.card-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;height:100%;padding:18px 18px 16px;gap:10px;border-radius:var(--r-lg)}
+.card-btn:active{transform:scale(.985)}
+.card-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cl);color:var(--cc);transition:transform .25s}
+.card:hover .card-ic{transform:rotate(-6deg) scale(1.06)}
+.card-ic [data-lucide]{width:23px;height:23px}
+.card h3{font-size:1.02rem;font-weight:800;color:var(--navy);line-height:1.25;padding-right:34px}
+.card p{font-size:.86rem;color:var(--muted);line-height:1.45}
+.card-pie{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;background:#f1f4fb;color:#475069}
+.chip [data-lucide]{width:13px;height:13px}
+.chip.app{background:#ecfdf5;color:#047857}
+.chip.nueva{background:#fdf2f8;color:#be185d}
+.estrella{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#a0a9bf;transition:all .15s;z-index:2}
+.estrella:hover{background:#fff7ed;color:#f59e0b}
+.estrella:active{transform:scale(.9)}
+.estrella.on{color:#f59e0b}
+.estrella.on [data-lucide]{fill:#fbbf24}
+.vacio{padding:50px 20px;text-align:center;color:var(--muted);background:var(--surface);border-radius:var(--r-lg);border:1px dashed #cdd5ea;margin-top:24px}
+.vacio [data-lucide]{width:34px;height:34px;color:#a5b4fc;margin-bottom:8px}
+.vacio b{display:block;color:var(--navy);font-size:1.05rem}
+
+/* ===== Panel lateral de herramienta ===== */
+.velo{position:fixed;inset:0;background:rgba(15,23,42,.28);backdrop-filter:blur(3px);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#fbfcff;z-index:60;display:flex;flex-direction:column;transform:translateX(104%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 60px -30px rgba(15,23,42,.35)}
+.panel.on{transform:none}
+.p-cab{position:relative;padding:22px 22px 20px;color:#fff;background:linear-gradient(135deg,var(--cc),var(--cc2));overflow:hidden;flex-shrink:0}
+.p-cab::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.p-cab .cat{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9;display:flex;align-items:center;gap:6px}
+.p-cab .cat [data-lucide]{width:15px;height:15px}
+.p-cab h2{font-family:var(--display);font-size:1.75rem;line-height:1.08;letter-spacing:-.02em;margin:6px 46px 6px 0;font-weight:800}
+.p-cab p{font-size:.92rem;opacity:.95;max-width:46ch}
+.cerrar{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;z-index:2;transition:background .15s}
+.cerrar:hover{background:rgba(255,255,255,.32)}
+.p-cuerpo{flex:1;overflow-y:auto;padding:20px 22px 24px}
+.aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:var(--warn-bg);color:#78350f;font-size:.85rem;font-weight:600;margin-bottom:16px;border:1px solid #fde68a}
+.aviso [data-lucide]{width:18px;height:18px;flex-shrink:0;margin-top:1px;color:var(--warn)}
+.aviso.tea{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.aviso.tea [data-lucide]{color:#2563eb}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.full{grid-column:1/-1}
+.campo label,.campo .lbl{font-size:.82rem;font-weight:800;color:var(--navy)}
+.campo label .opc,.campo .lbl .opc{font-weight:600;color:var(--muted)}
+.campo input[type=text],.campo input[type=number],.campo input[type=url],.campo select,.campo textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid #d9e0ef;background:#fff;padding:10px 12px;font-size:.95rem;transition:border-color .15s,box-shadow .15s}
+.campo textarea{min-height:110px;resize:vertical;line-height:1.45}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--cc,#6366f1);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc,#6366f1) 16%,transparent)}
+.campo.error input,.campo.error textarea,.campo.error select{border-color:#dc2626;box-shadow:0 0 0 4px #fee2e2}
+.campo .err{display:none;font-size:.78rem;color:#b91c1c;font-weight:700;align-items:center;gap:4px}
+.campo.error .err{display:flex}
+.campo .err [data-lucide]{width:14px;height:14px}
+.campo .ayuda{font-size:.76rem;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:7px}
+.checks label{position:relative;cursor:pointer}
+.checks input{position:absolute;opacity:0;pointer-events:none}
+.checks span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #d9e0ef;background:#fff;font-size:.84rem;font-weight:600;transition:all .15s}
+.checks input:checked+span{background:var(--cl);border-color:var(--cc);color:var(--cc2);font-weight:800}
+.checks input:focus-visible+span{outline:3px solid var(--cc);outline-offset:2px}
+.checks.letras span{min-width:44px;justify-content:center;font-weight:800}
+.mini-acc{display:flex;gap:8px;margin-top:4px}
+.mini-acc button{font-size:.76rem;font-weight:700;color:var(--cc2);padding:4px 8px;border-radius:8px}
+.mini-acc button:hover{background:var(--cl)}
+.toggle{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #d9e0ef;cursor:pointer}
+.toggle input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:99px;background:#cbd5e1;position:relative;transition:background .2s;flex-shrink:0;cursor:pointer}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.toggle input:checked{background:var(--cc)}
+.toggle input:checked::after{transform:translateX(18px)}
+.toggle span{font-size:.88rem;font-weight:600}
+.ver-prompt{margin-top:18px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden}
+.ver-prompt summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700;font-size:.86rem;color:var(--navy)}
+.ver-prompt summary::-webkit-details-marker{display:none}
+.ver-prompt summary [data-lucide]{width:17px;height:17px;color:var(--muted)}
+.ver-prompt summary .flecha{margin-left:auto;transition:transform .2s}
+.ver-prompt[open] summary .flecha{transform:rotate(180deg)}
+.ver-prompt pre{white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:.78rem;line-height:1.5;color:#334155;background:#f8fafc;border-top:1px solid var(--line);padding:14px;max-height:320px;overflow:auto}
+.diferencia{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dif{padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.dif b{display:flex;align-items:center;gap:6px;color:var(--navy);font-size:.84rem;margin-bottom:3px}
+.dif b [data-lucide]{width:16px;height:16px;color:var(--cc)}
+.p-pie{flex-shrink:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;gap:10px}
+.bt{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;font-weight:800;font-size:.95rem;transition:transform .1s,box-shadow .2s,background .2s}
+.bt:active{transform:scale(.97)}
+.bt [data-lucide]{width:19px;height:19px}
+.bt-pri{flex:1 1 220px;color:#fff;background:linear-gradient(135deg,var(--cc),var(--cc2));box-shadow:0 10px 22px -12px var(--cc)}
+.bt-pri:hover{box-shadow:0 14px 28px -12px var(--cc)}
+.bt-sec{flex:1 1 160px;background:var(--cl);color:var(--cc2);border:1px solid color-mix(in srgb,var(--cc) 30%,transparent)}
+.bt-sec:hover{background:color-mix(in srgb,var(--cl) 70%,#fff)}
+.bt-app{flex:1 1 100%;min-height:44px;background:#fff;border:1px solid var(--line);color:#047857;font-size:.88rem}
+.bt-app:hover{border-color:#6ee7b7;background:#f0fdf4}
+.apps-fila{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.apps-fila .bt-app{flex:1 1 180px}
+
+/* ===== Modales ===== */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .fondo{position:absolute;inset:0;background:rgba(15,23,42,.32);backdrop-filter:blur(4px)}
+.caja{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:var(--r-xl);box-shadow:0 40px 80px -30px rgba(15,23,42,.45);transform:translateY(14px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.modal.on .caja{transform:none}
+.caja-cab{padding:22px 24px 6px;display:flex;gap:14px;align-items:flex-start}
+.caja-cab .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#2952e3,#7c3aed)}
+.caja-cab h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;color:var(--navy);line-height:1.15;font-weight:800}
+.caja-cab p{font-size:.88rem;color:var(--muted);margin-top:2px}
+.caja .cerrar{background:#f1f4fb;color:var(--ink)}
+.caja .cerrar:hover{background:#e5e9f5}
+.caja-cuerpo{padding:14px 24px 10px}
+.caja-pie{padding:12px 24px 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.caja-pie .bt{min-height:46px}
+.bt-azul{background:linear-gradient(135deg,#2952e3,#7c3aed);color:#fff;box-shadow:0 10px 22px -12px #2952e3}
+.bt-gris{background:#f1f4fb;color:var(--ink)}
+.lista-pasos{list-style:none;counter-reset:p;display:grid;gap:10px}
+.lista-pasos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;font-size:.92rem}
+.lista-pasos li::before{content:counter(p);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-family:var(--display);background:#eef2ff;color:#3730a3}
+.lista-pasos li b{color:var(--navy)}
+.nota{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:.83rem;color:var(--muted)}
+.nota code{font-family:ui-monospace,Consolas,monospace;background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:6px;font-size:.8rem}
+.ficha .campos{grid-template-columns:1fr 1fr}
+.ficha .campo textarea{min-height:84px}
+.ficha .campo{--cc:#2952e3}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));z-index:99;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 20px 40px -16px rgba(15,23,42,.4);border:1px solid var(--line);border-left:5px solid #16a34a;font-weight:700;font-size:.92rem;max-width:calc(100% - 32px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0)}
+.toast [data-lucide]{color:#16a34a;flex-shrink:0}
+.toast.mal{border-left-color:#dc2626}
+.toast.mal [data-lucide]{color:#dc2626}
+
+footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+footer a{color:var(--brand);font-weight:700;text-decoration:none}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .pasos{grid-template-columns:repeat(3,1fr)}
+  .paso{flex-direction:column;align-items:flex-start;gap:8px}
+  .paso span small{display:none}
+}
+@media (max-width:600px){
+  .top-in{padding:10px 14px}
+  main{padding:0 14px 70px}
+  .tabs{margin:0 -14px;padding-left:14px;padding-right:14px;top:63px}
+  .btn-top .txt{display:none}
+  .btn-top{width:42px;padding:0;justify-content:center}
+  .marca small{display:none}
+  .campos,.ficha .campos,.diferencia{grid-template-columns:1fr}
+  .pasos{grid-template-columns:1fr}
+  .paso{flex-direction:row;align-items:center}
+  .panel{width:100%}
+  .p-cab h2{font-size:1.45rem}
+  .buscador input{height:54px;font-size:1rem}
+  .buscador kbd{display:none}
+  .p-pie{gap:8px;padding-top:12px}
+  .bt{min-height:46px}
+  .apps-fila .bt-app{flex:1 1 140px;min-height:38px;font-size:.8rem;padding:0 10px}
+  .apps-fila .bt-app [data-lucide]:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{.aurora,.puntos,.top,.tabs{display:none}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="puntos" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="marca">
+      <img src="logo.png" width="44" height="44" alt="Logo del CEIP Capitulaciones">
+      <div class="marca-txt">
+        <div class="wordmark">Capit<b>IA</b></div>
+        <small>CEIP Capitulaciones · Santa Fe</small>
+      </div>
+    </div>
+    <div class="top-acc">
+      <button class="btn-top" id="btnAyuda" aria-label="Cómo funciona"><i data-lucide="circle-help"></i><span class="txt">Cómo funciona</span></button>
+      <button class="btn-top" id="btnFicha" aria-label="Ficha de centro"><i data-lucide="building-2"></i><span class="txt">Ficha de centro</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span id="contador">26 herramientas</span> · hechas para nuestro cole</span>
+      <h1>¿Qué preparamos <em>hoy</em>?</h1>
+      <p class="lead">Elige una herramienta, rellena cuatro datos y CapitIA te prepara la petición para Gemini, ya ajustada a la normativa andaluza y a nuestro centro.</p>
+    </div>
+    <div class="pasos" aria-label="Cómo se usa">
+      <div class="paso"><b>1</b><span>Elige y rellena<small>Curso, área y tema</small></span></div>
+      <div class="paso"><b>2</b><span>Copia y abre Gemini<small>Con un solo botón</small></span></div>
+      <div class="paso"><b>3</b><span>Pega y revisa<small>Tú tienes la última palabra</small></span></div>
+    </div>
+  </section>
+
+  <div class="buscador">
+    <i data-lucide="search"></i>
+    <input id="buscar" type="search" placeholder="Busca: rúbrica, TEA, problemas, lectura, emociones…" aria-label="Buscar herramienta" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Categorías"></nav>
+  <div id="contenido"></div>
+</main>
+
+<footer>
+  <span>CapitIA · Herramientas de IA del CEIP Capitulaciones (Santa Fe, Granada)</span>
+  <span>Nunca escribas nombres ni diagnósticos del alumnado en la IA.</span>
+</footer>
+
+<!-- Panel de herramienta -->
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitulo" aria-hidden="true">
+  <div class="p-cab">
+    <div class="cat" id="pCat"></div>
+    <h2 id="pTitulo"></h2>
+    <p id="pDesc"></p>
+    <button class="cerrar" id="pCerrar" aria-label="Cerrar herramienta"><i data-lucide="x"></i></button>
+  </div>
+  <div class="p-cuerpo" id="pCuerpo"></div>
+  <div class="p-pie" id="pPie"></div>
+</aside>
+
+<!-- Modal: Skill copiada -->
+<div class="modal" id="mSkill" role="dialog" aria-modal="true" aria-labelledby="mSkillT">
+  <div class="fondo" data-cerrar></div>
+  <div class="caja">
+    <div class="caja-cab">
+      <div class="ic"><i data-lucide="wand-sparkles"></i></div>
+      <div><h3 id="mSkillT">Prompt de la Skill copiado</h3><p>Se ha abierto Gemini en otra pestaña. Ahora:</p></div>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="caja-cuerpo">
+      <ol class="lista-pasos">
+        <li><span>Abre un <b>chat nuevo</b> en Gemini.</span></li>
+        <li><span><b>Pega</b> el texto (Ctrl + V o mantén pulsado y Pegar) y envíalo.</span></li>
+        <li><span>Pulsa <b>Permitir</b> o <b>Guardar</b> cuando Gemini te lo proponga.</span></li>
+        <li><span>Ya está. Cuando la necesites, escribe en cualquier chat: <b id="mSkillNombre"></b></span></li>
+      </ol>
+      <div class="nota">La Skill te preguntará los datos cada vez. Si quieres ir más rápido, dáselos en el mismo mensaje, por ejemplo: <code id="mSkillEj"></code></div>
+    </div>
+    <div class="caja-pie">
+      <button class="bt bt-gris" id="mSkillOtra"><i data-lucide="external-link"></i>Abrir Gemini otra vez</button>
+      <button class="bt bt-azul" data-cerrar><i data-lucide="check"></i>Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ficha de centro -->
+<div class="modal" id="mFicha" role="dialog" aria-modal="true" aria-labelledby="mFichaT">
+  <div class="fondo" data-cerrar></div>
+  <div class="caja ficha" style="width:min(720px,100%)">
+    <div class="caja-cab">
+      <div class="ic" style="background:linear-gradient(135deg,#0d9488,#2952e3)"><i data-lucide="building-2"></i></div>
+      <div><h3 id="mFichaT">Ficha de centro</h3><p>Estos datos se añaden solos a todos los prompts. Se guardan solo en este dispositivo.</p></div>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="caja-cuerpo"><div class="campos" id="fichaCampos"></div></div>
+    <div class="caja-pie">
+      <button class="bt bt-gris" id="fichaReset"><i data-lucide="rotate-ccw"></i>Restaurar datos del cole</button>
+      <button class="bt bt-azul" id="fichaGuardar"><i data-lucide="save"></i>Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cómo funciona / Novedades -->
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="mAyudaT">
+  <div class="fondo" data-cerrar></div>
+  <div class="caja">
+    <div class="caja-cab">
+      <div class="ic"><i data-lucide="sparkles"></i></div>
+      <div><h3 id="mAyudaT">Cómo funciona CapitIA</h3><p>Cada herramienta tiene dos botones.</p></div>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="caja-cuerpo">
+      <ol class="lista-pasos">
+        <li><span><b>Usar ahora en Gemini:</b> rellenas el formulario, se copia la petición con tus datos y se abre Gemini. Pegas y listo. Ideal para algo puntual.</span></li>
+        <li><span><b>Crear Skill:</b> se copia una petición genérica para que Gemini la guarde como Skill. Se hace una sola vez y después la usas siempre que quieras.</span></li>
+        <li><span><b>Abrir app:</b> si una de nuestras apps del cole ya hace ese trabajo, tienes el botón para ir a ella.</span></li>
+      </ol>
+      <div class="nota">Usa Gemini con tu cuenta <b>@g.educaand.es</b>. Nunca escribas nombres, apellidos ni diagnósticos del alumnado. Revisa siempre lo que te da la IA antes de usarlo en clase.</div>
+    </div>
+    <div class="caja-pie"><button class="bt bt-azul" data-cerrar><i data-lucide="check"></i>Entendido</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mNovedad" role="dialog" aria-modal="true" aria-labelledby="mNovT">
+  <div class="fondo" data-cerrar></div>
+  <div class="caja" style="width:min(460px,100%)">
+    <div class="caja-cab">
+      <div class="ic" style="background:linear-gradient(135deg,#7c3aed,#db2777)"><i data-lucide="party-popper"></i></div>
+      <div><h3 id="mNovT">Novedad</h3><p id="mNovTxt"></p></div>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="caja-pie"><button class="bt bt-azul" data-cerrar><i data-lucide="check"></i>¡Vamos!</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="circle-check"></i><span id="toastTxt"></span></div>
+
+<script>
+/* ================= DATOS DEL CENTRO ================= */
+const NOVEDAD = {v:'1', txt:'Llega CapitIA: 26 herramientas de IA para preparar clases, adaptar textos, evaluar y mucho más. Rellena, copia y pega en Gemini.'};
+const GEMINI = 'https://gemini.google.com/app';
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const FICHA_DEF = {
+  centro:'CEIP Capitulaciones',
+  localidad:'Santa Fe (Granada)',
+  contexto:'Centro público bilingüe de Infantil y Primaria, de línea 1, en Zona de Transformación Social y con el programa PROA+. Alumnado muy diverso: muchas familias inmigrantes que van y vienen, alumnado gitano y alumnado con NEAE. Hay aula específica TEA, Pedagogía Terapéutica y Audición y Lenguaje.',
+  nivel:'medio-bajo (más bajo que medio)',
+  letras:'m, p, l, s, t, d, n, f, r suave, ca/co/cu, b, v, ñ; después rr, ll, ch, g, j, z/ce/ci, y, h, que/qui y, por último, las trabadas',
+  escritura:'letra ligada (cursiva escolar)',
+  colores:'unidades (U) en azul, decenas (D) en rojo, centenas (C) en verde y unidades de millar (UM) en amarillo; se colorean las letras U, D, C y UM, no los números',
+  restas:'en las restas con llevadas, las unidades «le piden una al vecino» (a las decenas)',
+  valores:'septiembre: Acogida — Nos conocemos y pertenecemos\noctubre: Respeto — Nos cuidamos y valoramos a los demás\nnoviembre: Empatía — Nos ponemos en el lugar del otro\ndiciembre: Solidaridad — Ayudamos y compartimos\nenero: Responsabilidad — Cumplimos con nuestros deberes\nfebrero: Tolerancia — Aceptamos que somos diferentes\nmarzo: Perseverancia — No nos rendimos\nabril: Honestidad — Decimos la verdad y somos sinceros\nmayo: Cooperación — Juntos llegamos más lejos\njunio: Paz — Dialogamos, perdonamos y convivimos'
+};
+const FICHA_CAMPOS = [
+  {k:'centro',l:'Nombre del centro'},{k:'localidad',l:'Localidad'},
+  {k:'contexto',l:'Contexto del centro',ta:1,full:1},
+  {k:'nivel',l:'Nivel de dificultad por defecto',full:1},
+  {k:'letras',l:'Orden de enseñanza de las letras (1.º)',ta:1},{k:'escritura',l:'Tipo de letra que se enseña',ta:1},
+  {k:'colores',l:'Colores de numeración',ta:1},{k:'restas',l:'Método de las restas con llevadas',ta:1},
+  {k:'valores',l:'Valores del mes («Un mes, un valor, juntos crecemos»)',ta:1,full:1}
+];
+const LS = {
+  get(k,d){try{const v=localStorage.getItem('capitia-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('capitia-'+k,JSON.stringify(v))}catch(e){}}
+};
+let ficha = Object.assign({},FICHA_DEF,LS.get('ficha',{}));
+let favs = LS.get('favs',[]);
+
+function valorDelMes(){
+  const m = MESES[new Date().getMonth()];
+  const linea = (ficha.valores||'').split('\n').find(l=>l.trim().toLowerCase().startsWith(m));
+  return linea ? linea.split(':').slice(1).join(':').trim() : '';
+}
+
+/* ================= APPS DEL COLE ================= */
+const APP = {
+  sda:{n:'Generador de SdA',u:'https://vunisal706-droid.github.io/sdacapitulaciones/'},
+  agora:{n:'Ágora',u:'https://vunisal706-droid.github.io/leoresuelvo/'},
+  registro:{n:'Registro de Lectura',u:'https://vunisal706-droid.github.io/lecturayproblemas/'},
+  aulapt:{n:'Aula PT',u:'https://vunisal706-droid.github.io/aulapt/index.html#home'},
+  regletas:{n:'Regletas Mágicas',u:'https://vunisal706-droid.github.io/aulapt/regletas/'},
+  gestorpt:{n:'Gestor PT y AL',u:'https://vunisal706-droid.github.io/gestorpt/index.html'},
+  refuerzo:{n:'Gestor de Refuerzo',u:'https://vunisal706-droid.github.io/refuerzo/'},
+  tea:{n:'Capitulín TEA',u:'https://vunisal706-droid.github.io/TEA/'},
+  portal:{n:'Portal Educativo',u:'https://vunisal706-droid.github.io/webcentral/'},
+  escape:{n:'Escape Room',u:'https://vunisal706-droid.github.io/halloween/'},
+  evalu:{n:'Gestor de Evaluaciones',u:'https://vunisal706-droid.github.io/gestorevalu/'},
+  convivencia:{n:'Convivencia+',u:'https://vunisal706-droid.github.io/convivencia/'},
+  caja:{n:'Caja de Conducta',u:'https://vunisal706-droid.github.io/caja/'}
+};
+
+/* ================= CATEGORÍAS ================= */
+const CATS = [
+  {id:'prog',n:'Programar',d:'Proyectos, criterios y sesiones',ic:'calendar-range',c:'#4f46e5',c2:'#3730a3',l:'#eef2ff'},
+  {id:'div',n:'Atención a la diversidad',d:'DUA, NEAE y aula TEA',ic:'hand-heart',c:'#0d9488',c2:'#0f766e',l:'#e6faf6'},
+  {id:'lec',n:'Lectura y lengua',d:'Textos, comprensión y vocabulario',ic:'book-open',c:'#7c3aed',c2:'#6d28d9',l:'#f3edff'},
+  {id:'act',n:'Actividades y materiales',d:'Fichas, juegos y motivación',ic:'shapes',c:'#ea580c',c2:'#c2410c',l:'#fff1e7'},
+  {id:'eva',n:'Evaluación',d:'Rúbricas, pruebas y boletines',ic:'clipboard-check',c:'#2563eb',c2:'#1d4ed8',l:'#e8f0ff'},
+  {id:'mat',n:'Matemáticas y ciencias',d:'Problemas, conceptos y experimentos',ic:'atom',c:'#16a34a',c2:'#15803d',l:'#e8f8ee'},
+  {id:'con',n:'Convivencia y bienestar',d:'Emociones y dinámicas de grupo',ic:'heart',c:'#db2777',c2:'#be185d',l:'#fdecf4'}
+];
+
+/* ================= CAMPOS ================= */
+const CURSOS = ['Infantil 3 años','Infantil 4 años','Infantil 5 años','1.º de Primaria','2.º de Primaria','3.º de Primaria','4.º de Primaria','5.º de Primaria','6.º de Primaria','Aula TEA'];
+const AREAS_PRI = ['Lengua Castellana y Literatura','Matemáticas','Conocimiento del Medio Natural, Social y Cultural','Lengua Extranjera (Inglés)','Segunda Lengua Extranjera (Francés)','Educación Artística','Educación Física','Religión / Atención Educativa','Educación en Valores Cívicos y Éticos'];
+const AREAS_INF = ['Crecimiento en Armonía','Descubrimiento y Exploración del Entorno','Comunicación y Representación de la Realidad'];
+const DURACION = ['30 minutos','45 minutos','1 hora','1 hora y media','2 sesiones'];
+const LETRAS = ['m','p','l','s','t','d','n','f','r suave','ca/co/cu','b','v','ñ','rr','ll','ch','ga/go/gu','j','z/ce/ci','y','h','que/qui','ge/gi','gue/gui','x','k','trabadas'];
+const ASPECTOS = ['Esfuerzo y constancia','Participación en clase','Comprensión lectora','Expresión oral','Expresión escrita','Cálculo','Resolución de problemas','Trabajo en equipo','Comportamiento','Autonomía','Creatividad','Hábitos de trabajo y tareas'];
+
+const F = {
+  curso:(def)=>({k:'curso',t:'curso',l:'Curso',def}),
+  area:()=>({k:'area',t:'area',l:'Área'}),
+  text:(k,l,o={})=>Object.assign({k,t:'text',l},o),
+  ta:(k,l,o={})=>Object.assign({k,t:'ta',l,full:1},o),
+  num:(k,l,def,o={})=>Object.assign({k,t:'num',l,def},o),
+  sel:(k,l,ops,o={})=>Object.assign({k,t:'sel',l,ops},o),
+  checks:(k,l,ops,def=[],o={})=>Object.assign({k,t:'checks',l,ops,def,full:1},o),
+  tog:(k,l,def=true)=>({k,t:'tog',l,def,full:1})
+};
+
+/* ================= HERRAMIENTAS ================= */
+const TOOLS = [
+/* ---------- PROGRAMAR ---------- */
+{id:'abp',cat:'prog',n:'Proyecto ABP',d:'Un proyecto con reto, fases y producto final, listo para llevar al aula.',ic:'rocket',kw:'aprendizaje basado en proyectos pbl reto',apps:['sda'],
+ f:[F.curso(),F.text('areas','Área o áreas',{ph:'Ej.: Conocimiento del Medio y Lengua'}),F.text('tema','Tema o reto',{req:1,full:1,ph:'Ej.: Cómo cuidamos el agua en Santa Fe'}),F.num('sesiones','Número de sesiones',8),F.text('producto','Producto final',{opc:1,ph:'Ej.: una exposición para las familias'})],
+ task:v=>`Diseña un proyecto de Aprendizaje Basado en Proyectos para ${v.curso}. Área o áreas: ${v.areas||'las que mejor encajen'}. Tema o reto: ${v.tema}. Número de sesiones: ${v.sesiones}. ${v.producto?'Producto final: '+v.producto+'.':'Propón tú un producto final realista y vistoso.'}`,
+ r:['Incluye: pregunta guía o reto, justificación breve, competencias específicas y criterios de evaluación relacionados, saberes básicos, producto final, temporalización sesión a sesión (qué se hace, agrupamiento y materiales), difusión del producto (familias, web del cole u otras clases) y evaluación con instrumentos sencillos (rúbrica del producto y autoevaluación del alumnado).','Actividades realistas para un aula con recursos normales, con medidas DUA: varias formas de presentar la información, de participar y de expresar lo aprendido.','Implica a las familias y al entorno cercano siempre que se pueda.']},
+
+{id:'desglosar',cat:'prog',n:'Desglosar criterio',d:'Explica en lenguaje sencillo qué tiene que saber hacer el alumnado para cumplir un criterio.',ic:'list-tree',kw:'criterio evaluacion indicadores estandar',
+ f:[F.curso(),F.area(),F.ta('criterio','Criterio de evaluación',{req:1,ph:'Pega aquí el texto del criterio o su código (ej.: LCL.2.3.1)'})],
+ task:v=>`Desglosa este criterio de evaluación de ${v.area} para ${v.curso}: «${v.criterio}».`,
+ r:['Devuelve: 1) el criterio explicado en una frase sencilla para el profesorado; 2) el criterio en lenguaje para el alumnado («Soy capaz de…»); 3) los aprendizajes concretos que hay que trabajar (de 3 a 6), de más fácil a más difícil; 4) qué evidencias observables demuestran que lo ha conseguido; 5) un ejemplo de actividad de evaluación sencilla; 6) indicadores de logro en 4 niveles (insuficiente, suficiente, notable y sobresaliente) en una tabla.','Si solo te doy el código, indica a qué criterio corresponde según la Orden de 30 de mayo de 2023; si no estás seguro, pídeme el texto.']},
+
+{id:'grupo',cat:'prog',n:'Trabajo en grupo',d:'Una actividad cooperativa con un rol para cada miembro del grupo.',ic:'users',kw:'cooperativo equipos roles',
+ f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.sel('tamano','Alumnos por grupo',['2','3','4','5'],{def:'4'}),F.sel('duracion','Duración',DURACION,{def:'45 minutos'})],
+ task:v=>`Diseña una actividad de trabajo cooperativo para ${v.curso} en ${v.area} sobre «${v.tema}», con grupos de ${v.tamano} y una duración de ${v.duracion}.`,
+ r:['Usa una técnica de aprendizaje cooperativo conocida (lápices al centro, folio giratorio, 1-2-4, rompecabezas, parada de tres minutos…) y explica en una frase por qué la eliges.','Define un rol para cada miembro (por ejemplo: coordinador/a, secretario/a, portavoz y guardián del tiempo y del volumen) y prepara tarjetas de rol listas para imprimir.','Incluye: objetivo, materiales, paso a paso con tiempos, cómo asegurar que todos participan, ayudas para alumnado con NEAE o que no domina el idioma y una autoevaluación del grupo de 4 preguntas con caritas.']},
+
+{id:'gancho',cat:'prog',n:'Gancho para empezar la clase',d:'Formas llamativas de arrancar un tema y despertar la curiosidad.',ic:'sparkles',kw:'motivacion inicio introduccion hook',
+ f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.sel('tipo','Tipo de gancho',['Que lo elija la IA','Pregunta intrigante','Misterio o caso que resolver','Objeto sorpresa','Imagen o vídeo','Reto o desafío','Pequeña dramatización'],{full:1})],
+ task:v=>`Propón ganchos para empezar el tema «${v.tema}» en ${v.area}, ${v.curso}. Tipo de gancho preferido: ${v.tipo}.`,
+ r:['Propón 3 ganchos distintos de 5 a 10 minutos, ordenados de más sencillo a más elaborado.','Para cada uno: qué hace el docente, qué materiales necesita (cosas que haya en un colegio), preguntas para lanzar al grupo y cómo enlaza con lo que se va a aprender.','Que conecten con la vida del alumnado y no necesiten conocimientos previos.']},
+
+/* ---------- DIVERSIDAD ---------- */
+{id:'adaptar',cat:'div',n:'Adaptar texto al nivel',d:'Reescribe un texto para un nivel lector más bajo, con opción de lectura fácil.',ic:'text',kw:'nivelar lectura facil dua adaptar simplificar',apps:['aulapt'],
+ f:[F.ta('texto','Texto que quieres adaptar',{req:1,ph:'Pega aquí el texto'}),F.curso(),F.sel('nivel','Nivel lector del alumno/a',['1.º de Primaria','2.º de Primaria','3.º de Primaria','4.º de Primaria','5.º de Primaria'],{def:'2.º de Primaria'}),F.tog('facil','Aplicar pautas de lectura fácil')],
+ task:v=>`Adapta este texto para un alumno/a de ${v.curso} con nivel lector de ${v.nivel}.${v.facil?' Aplica las pautas de lectura fácil.':''}\n\nTEXTO:\n${v.texto}`,
+ r:['Mantén las ideas principales y el vocabulario clave del tema: cambia la forma, no el contenido esencial.','Frases cortas (una idea por frase), orden sujeto-verbo-complemento y palabras frecuentes, sin dobles negaciones ni subordinadas largas. Explica entre paréntesis las palabras difíciles que no se puedan cambiar.','Con lectura fácil: párrafos de 2 o 3 frases, una idea por línea, sin abreviaturas ni números romanos, y sugerencias de imágenes o pictogramas entre corchetes.','Al final, 4 preguntas de comprensión sencillas (2 literales, 1 inferencial y 1 de opinión) y una lista de 5 palabras clave con su significado.']},
+
+{id:'apoyos',cat:'div',n:'Texto con apoyos',d:'Añade glosario, pictogramas, preguntas guía y resumen a un texto difícil.',ic:'life-buoy',kw:'andamiaje glosario pictogramas dua scaffold',apps:['agora'],
+ f:[F.ta('texto','Texto',{req:1,ph:'Pega aquí el texto'}),F.curso(),F.checks('apoyos','Apoyos que quieres',['Glosario de palabras difíciles','Pictogramas sugeridos','Preguntas guía','Resumen inicial','Ideas clave en negrita','Esquema o mapa conceptual'],['Glosario de palabras difíciles','Pictogramas sugeridos','Preguntas guía','Resumen inicial'])],
+ task:v=>`Añade estos apoyos al siguiente texto para alumnado de ${v.curso}: ${v.apoyos||'los que consideres útiles'}.\n\nTEXTO:\n${v.texto}`,
+ r:['No cambies el texto original salvo para marcar las ideas clave: los apoyos se añaden alrededor.','Glosario: palabra, definición de una línea y un ejemplo de uso.','Pictogramas: indica entre corchetes qué pictograma de ARASAAC iría junto a cada idea, por ejemplo [pictograma: planta].','Preguntas guía: 1 antes de leer, 2 o 3 durante la lectura (junto a cada párrafo) y 2 después.','Resumen inicial: 3 frases sencillas que anticipen de qué trata el texto.']},
+
+{id:'medidas',cat:'div',n:'Medidas de atención a la diversidad',d:'Medidas concretas para un alumno/a con dificultades, con la terminología de Séneca.',ic:'accessibility',kw:'neae adaptaciones refuerzo acomodaciones tea pt al',priv:1,apps:['gestorpt','refuerzo'],
+ f:[F.curso(),F.area(),F.sel('dificultad','Dificultad principal',['Lectura','Escritura','Atención y concentración','Cálculo y razonamiento','Desconocimiento del idioma','Conducta','TEA o comunicación social','Otra'],{full:1}),F.ta('observo','Qué observas en clase',{req:1,ph:'Describe lo que hace o le cuesta, sin nombre ni diagnóstico. Ej.: lee silabeando y se pierde en textos de más de 5 líneas.'})],
+ task:v=>`Propón medidas de atención a la diversidad para un alumno/a de ${v.curso} en ${v.area}. Dificultad principal: ${v.dificultad}. Lo que observo en clase: ${v.observo}`,
+ r:['Organiza las medidas en: 1) medidas generales y DUA para toda la clase; 2) adaptaciones de acceso y metodológicas (organización, materiales, tiempos, ubicación y apoyos visuales); 3) adaptaciones en la evaluación (formato de las pruebas, tiempo extra, lectura de enunciados e instrumentos alternativos); 4) coordinación con la familia, PT, AL, refuerzo y orientación.','Usa la terminología de Andalucía y de Séneca (medidas generales y específicas, programa de refuerzo del aprendizaje, programa de profundización, apoyo de PT y AL) sin dar diagnósticos.','Si la dificultad es TEA o comunicación social: anticipación, agendas visuales, rutinas, instrucciones literales y espacios de calma.','Cada medida en una frase concreta que se pueda aplicar mañana en el aula.','Termina con 3 indicadores sencillos para comprobar en un mes si las medidas funcionan.']},
+
+{id:'historias',cat:'div',n:'Historias sociales',d:'Explica paso a paso una situación nueva para alumnado TEA, con pictogramas sugeridos.',ic:'message-circle-heart',kw:'tea autismo anticipacion carol gray pictogramas',nueva:1,apps:['tea'],
+ f:[F.curso('Aula TEA'),F.sel('situacion','Situación',['Excursión','Simulacro de evacuación','Comedor','Cambio de maestro o maestra','Fiesta del cole','Ir al médico o al dentista','Cambio de rutina','Recreo','Otra (la describo abajo)']),F.ta('detalle','Qué va a pasar y qué se espera del alumno/a',{req:1,ph:'Ej.: el jueves vamos en autobús al parque de las ciencias; habrá mucha gente y ruido; tiene que ir de la mano de su pareja.'}),F.sel('lenguaje','Nivel de lenguaje',['Muy sencillo','Sencillo']),F.tog('pictos','Sugerir pictogramas de ARASAAC')],
+ task:v=>`Escribe una historia social para un alumno/a de ${v.curso} sobre: ${v.situacion}. Qué va a pasar y qué se espera: ${v.detalle}. Nivel de lenguaje: ${v.lenguaje}.${v.pictos?' Sugiere pictogramas de ARASAAC.':' Sin pictogramas.'}`,
+ r:['Sigue las pautas de Carol Gray: en primera persona («Yo…»), en presente o futuro, con frases descriptivas (qué pasa, dónde y con quién), de perspectiva (cómo se pueden sentir los demás) y pocas frases directivas (qué puedo hacer), en tono positivo y tranquilizador.','Entre 6 y 10 páginas cortas, con una o dos frases por página.','Evita «nunca» y «siempre»; usa «normalmente», «a veces» y «puedo intentar».','Incluye qué puede hacer si se agobia (pedir ayuda, rincón de la calma, cascos, respirar) y termina con una frase positiva.','Si se piden pictogramas, pon al lado de cada página, entre corchetes, el pictograma de ARASAAC sugerido.']},
+
+/* ---------- LECTURA ---------- */
+{id:'decodificables',cat:'lec',n:'Lecturas decodificables',d:'Lecturas que solo usan las letras ya trabajadas, siguiendo el orden de 1.º.',ic:'spell-check',kw:'lectoescritura letras primero 1 pt decodificable silabas',nueva:1,apps:['aulapt'],
+ f:[F.checks('letras','Letras ya trabajadas (además de las vocales)',LETRAS,['m','p','l','s','t','d'],{letras:1,req:1}),F.sel('tipo','Tipo de texto',['Palabras','Frases','Cuento corto','Palabras, frases y cuento']),F.sel('extension','Extensión',['Muy corta (5 frases)','Corta (8 a 10 frases)','Media (15 frases)']),F.text('tema','Tema',{opc:1,full:1,ph:'Ej.: la mascota de la clase'})],
+ task:v=>`Escribe una lectura decodificable para 1.º de Primaria (también sirve para PT). Letras ya trabajadas, además de las vocales: ${v.letras}. Tipo: ${v.tipo}. Extensión: ${v.extension}.${v.tema?' Tema: '+v.tema+'.':''}`,
+ r:['Usa SOLO palabras formadas con las vocales y las letras indicadas (y la «y» como conjunción). Antes de entregar, revisa palabra por palabra que no aparece ninguna otra letra y, si alguna no cumple, cámbiala.','Sin sílabas trabadas (pl, br, tr…) salvo que estén entre las letras indicadas.','Frases cortas, con sentido y algo de humor; repite palabras para dar seguridad.','Debajo: lista de las palabras usadas ordenadas por letra, 3 preguntas de comprensión muy sencillas y una propuesta de dibujo.','En el centro se enseña con {escritura}. Orden de las letras en 1.º: {letras}.']},
+
+{id:'preguntas',cat:'lec',n:'Preguntas sobre un texto',d:'Preguntas de comprensión literal, inferencial y crítica de un texto tuyo.',ic:'message-circle-question',kw:'comprension lectora literal inferencial critica',apps:['agora','registro'],
+ f:[F.ta('texto','Texto',{req:1,ph:'Pega aquí el texto'}),F.curso(),F.num('numero','Número de preguntas',8),F.checks('tipos','Tipos de preguntas',['Literales','Inferenciales','Críticas o de opinión','De vocabulario'],['Literales','Inferenciales','Críticas o de opinión']),F.sel('formato','Formato',['Mezcla de tipo test y respuesta corta','Solo tipo test','Solo respuesta corta'],{full:1})],
+ task:v=>`Haz ${v.numero} preguntas de comprensión para ${v.curso} sobre el texto de abajo. Tipos: ${v.tipos}. Formato: ${v.formato}.\n\nTEXTO:\n${v.texto}`,
+ r:['Ordena las preguntas de más fácil a más difícil y marca el tipo de cada una entre corchetes.','En las de tipo test: 3 opciones, una sola correcta y distractores creíbles.','Al final, el solucionario y una rúbrica breve para las preguntas abiertas.']},
+
+{id:'vocabulario',cat:'lec',n:'Textos con vocabulario',d:'Un texto nuevo que usa las palabras que quieres trabajar, con actividades.',ic:'book-open-text',kw:'vocabulario palabras contexto lexico',apps:['agora'],
+ f:[F.curso(),F.ta('palabras','Palabras que se trabajan',{req:1,ph:'Separadas por comas. Ej.: cosecha, regadío, acequia, vega'}),F.sel('tipo','Tipo de texto',['Narrativo (cuento)','Descriptivo','Expositivo','Diálogo','Noticia','Carta o correo','Poema']),F.sel('extension','Extensión',['Corta','Media','Larga'])],
+ task:v=>`Escribe un texto ${v.tipo.toLowerCase()} de extensión ${v.extension.toLowerCase()} para ${v.curso} que use estas palabras: ${v.palabras}.`,
+ r:['Usa TODAS las palabras indicadas, en negrita, en contextos que ayuden a deducir su significado.','Ajusta la extensión al curso (corta: unas 80-120 palabras en 1.º y 2.º, 150 en 3.º y 4.º y 200 en 5.º y 6.º; media y larga, proporcionalmente más).','Después del texto: tabla con cada palabra, su significado sencillo y una frase de ejemplo nueva, y 3 actividades (unir, completar huecos y usar la palabra en una frase propia).']},
+
+{id:'trabalenguas',cat:'lec',n:'Trabalenguas',d:'Trabalenguas originales para trabajar un sonido o una letra.',ic:'mic',kw:'fonologia sonido pronunciacion al audicion lenguaje',
+ f:[F.curso(),F.text('sonido','Sonido o letra',{req:1,ph:'Ej.: la r fuerte, la ll, la tr'}),F.num('cantidad','Cantidad',6)],
+ task:v=>`Inventa ${v.cantidad} trabalenguas para ${v.curso} que trabajen ${v.sonido}.`,
+ r:['Trabalenguas originales (no copies los tradicionales), cortos y graciosos, ordenados de más fácil a más difícil.','Que repitan mucho el sonido al principio, en medio y al final de palabra.','Para cada uno, una forma de jugarlo en clase (deprisa, en voz baja, con palmas o por parejas).','En Infantil y 1.º, frases de una sola línea.']},
+
+/* ---------- ACTIVIDADES ---------- */
+{id:'fichas',cat:'act',n:'Generador de fichas',d:'Una ficha imprimible sobre cualquier tema, con solucionario.',ic:'file-text',kw:'ficha worksheet ejercicios imprimir',apps:['agora'],
+ f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.checks('tipos','Tipos de actividades',['Unir con flechas','Completar huecos','Verdadero o falso','Respuesta corta','Ordenar','Dibujar o colorear','Sopa de letras','Problemas'],['Unir con flechas','Completar huecos','Respuesta corta']),F.num('numero','Número de ejercicios',6),F.tog('soluciones','Incluir solucionario')],
+ task:v=>`Crea una ficha de ${v.area} para ${v.curso} sobre «${v.tema}» con ${v.numero} ejercicios de estos tipos: ${v.tipos}.${v.soluciones?' Incluye el solucionario en hoja aparte.':''}`,
+ r:['Ficha lista para imprimir en folio vertical: título, nombre y fecha, e instrucciones cortas que empiecen por un verbo (Une, Completa, Rodea…).','Ejercicios de más fácil a más difícil; el primero, para que todos tengan éxito.','Si hay numeración por órdenes de unidades, usa los colores del centro: {colores}.','Al final, una autoevaluación con 3 caritas.']},
+
+{id:'youtube',cat:'act',n:'Vídeo de YouTube a ficha',d:'Preguntas para antes, durante y después de ver un vídeo.',ic:'clapperboard',kw:'video youtube visionado preguntas',nueva:1,
+ f:[F.text('url','Enlace del vídeo',{req:1,full:1,ph:'https://www.youtube.com/watch?v=…'}),F.curso(),F.num('numero','Número de preguntas',8),F.checks('momentos','Momentos',['Antes de ver','Mientras lo ve','Después de ver','Vocabulario'],['Antes de ver','Mientras lo ve','Después de ver'])],
+ task:v=>`Mira este vídeo de YouTube y prepara una ficha para ${v.curso} con ${v.numero} preguntas (${v.momentos}): ${v.url}`,
+ r:['Si no puedes acceder al vídeo, dímelo y pídeme la transcripción; no inventes su contenido.','Indica el minuto aproximado de cada pregunta de «mientras lo ve».','Incluye un resumen del vídeo en 4 o 5 frases sencillas para el docente, las preguntas y el solucionario.']},
+
+{id:'vidareal',cat:'act',n:'Conexiones con la vida real',d:'Ejemplos reales del tema para que el alumnado vea para qué sirve.',ic:'globe',kw:'contexto real motivacion entorno santa fe',
+ f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.tog('entorno','Usar el entorno de nuestra localidad y de la provincia')],
+ task:v=>`Busca conexiones con la vida real del tema «${v.tema}» (${v.area}, ${v.curso}).${v.entorno?' Usa el entorno de {localidad}.':''}`,
+ r:['Da 6 ejemplos de dónde aparece el tema en la vida diaria del alumnado (casa, barrio, tiendas, deporte, juegos y trabajos de las familias).','Si se pide el entorno: ejemplos de {localidad} y la provincia de Granada (la Vega, monumentos, fiestas, comercios, el campo…), sin inventar datos concretos que no conozcas con seguridad.','Para cada ejemplo, una pregunta para lanzar en clase y una mini actividad o salida posible.']},
+
+{id:'cercano',cat:'act',n:'Hazlo cercano al alumnado',d:'Presenta un tema a partir de los intereses y las culturas de tu clase.',ic:'heart-handshake',kw:'intereses motivacion relevante culturas',
+ f:[F.curso(),F.text('tema','Tema',{req:1}),F.text('intereses','Intereses de la clase',{ph:'Ej.: fútbol, videojuegos, animales, música'}),F.tog('diversidad','Tener en cuenta la diversidad cultural del grupo')],
+ task:v=>`Dame ideas para presentar el tema «${v.tema}» a ${v.curso} partiendo de estos intereses: ${v.intereses||'los habituales de su edad'}.${v.diversidad?' Ten en cuenta la diversidad cultural del grupo.':''}`,
+ r:['Propón 5 ideas (ejemplos, problemas, juegos o retos) que usen los intereses indicados.','Si se pide diversidad cultural: referencias a las culturas de origen de las familias y a la cultura gitana, siempre en positivo y sin estereotipos.','Una de las ideas debe poder hacerse en 10 minutos sin preparar materiales.']},
+
+{id:'concurso',cat:'act',n:'Juego de repaso tipo concurso',d:'Un tablero de preguntas por categorías y puntos para la pizarra digital.',ic:'trophy',kw:'jeopardy juego repaso concurso gamificacion',apps:['portal','escape'],
+ f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('categorias','Categorías',4),F.num('preguntas','Preguntas por categoría',4)],
+ task:v=>`Crea un juego de repaso tipo concurso para ${v.curso} de ${v.area} sobre «${v.tema}», con ${v.categorias} categorías y ${v.preguntas} preguntas por categoría.`,
+ r:['Tablero con las categorías en columnas y preguntas de 100, 200, 300… puntos, de menor a mayor dificultad.','Cada pregunta con su respuesta; respuestas cortas que se puedan corregir al momento.','Incluye una pregunta comodín final de doble puntuación y normas sencillas para jugar por equipos en la pizarra digital.','Al final, ofréceme convertirlo en un juego interactivo con Canvas.']},
+
+/* ---------- EVALUACIÓN ---------- */
+{id:'rubricas',cat:'eva',n:'Rúbricas y listas de cotejo',d:'Rúbrica, lista de cotejo o diana de evaluación para cualquier tarea.',ic:'table-2',kw:'rubrica lista cotejo diana evaluacion instrumentos',
+ f:[F.curso(),F.area(),F.text('tarea','Tarea que se evalúa',{req:1,full:1,ph:'Ej.: exposición oral sobre un animal'}),F.sel('formato','Formato',['Rúbrica (4 niveles)','Lista de cotejo','Diana de evaluación','Las tres']),F.text('criterio','Criterio de evaluación',{opc:1,ph:'Código o texto'})],
+ task:v=>`Crea ${v.formato==='Las tres'?'una rúbrica, una lista de cotejo y una diana de evaluación':'una '+v.formato.toLowerCase()} para evaluar «${v.tarea}» en ${v.area}, ${v.curso}.${v.criterio?' Criterio de evaluación: '+v.criterio+'.':''}`,
+ r:['Rúbrica: de 4 a 6 indicadores observables y 4 niveles (insuficiente, suficiente, notable y sobresaliente) con descriptores concretos, no vagos.','Lista de cotejo: de 8 a 10 ítems de sí o no, redactados como conductas observables.','Diana: 5 o 6 ejes en lenguaje del alumnado («He…», «Sé…») para autoevaluación o coevaluación.','Relaciona cada indicador con el criterio de evaluación si se da; si no, propón criterios del currículo andaluz y marca [comprobar en la Orden].','Añade una versión para el alumnado en lenguaje sencillo.']},
+
+{id:'test',cat:'eva',n:'Prueba tipo test',d:'Un examen tipo test con solucionario y tabla de criterios.',ic:'list-checks',kw:'examen test quiz prueba evaluacion kahoot forms',apps:['evalu'],
+ f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('numero','Número de preguntas',10),F.sel('opciones','Opciones por pregunta',['3 opciones','4 opciones'])],
+ task:v=>`Crea una prueba tipo test de ${v.numero} preguntas con ${v.opciones} para ${v.curso} de ${v.area} sobre «${v.tema}».`,
+ r:['Una sola respuesta correcta por pregunta y distractores creíbles basados en errores típicos.','Mezcla preguntas de recordar, comprender y aplicar; ninguna con trampa ni con «todas» o «ninguna es correcta».','Enunciados cortos y claros, de nivel {nivel}.','Al final: solucionario y una tabla con cada pregunta, su saber básico y su criterio de evaluación.','Ofréceme después pasarla a formato para Google Forms o Kahoot.']},
+
+{id:'observaciones',cat:'eva',n:'Observaciones para el boletín',d:'Comentarios de evaluación con fortalezas y propuestas de mejora.',ic:'clipboard-pen',kw:'boletin seneca observaciones informe familias comentarios',priv:1,nueva:1,
+ f:[F.curso(),F.area(),F.sel('evaluacion','Evaluación',['1.ª evaluación','2.ª evaluación','3.ª evaluación','Evaluación ordinaria (final)']),F.sel('tono','Para quién',['Para la familia (lenguaje cercano)','Técnico (para el expediente)']),F.checks('fuertes','Fortalezas',ASPECTOS,[]),F.checks('mejora','Aspectos a mejorar',ASPECTOS,[]),F.ta('notas','Algo más que quieras decir',{opc:1,ph:'Sin nombres. Ej.: ha mejorado mucho desde octubre.'})],
+ task:v=>`Redacta observaciones de ${v.area} para la ${v.evaluacion} de un alumno/a de ${v.curso}. Tono: ${v.tono}. Fortalezas: ${v.fuertes||'no indicadas'}. Aspectos a mejorar: ${v.mejora||'no indicados'}.${v.notas?' Además: '+v.notas:''}`,
+ r:['Redacta 3 versiones distintas de la observación, de 3 a 5 líneas cada una.','Empieza por lo positivo, sé concreto y termina con una propuesta de mejora y cómo puede ayudar la familia.','No pongas nombres: escribe «el alumno», «la alumna» o deja [nombre].','Sin juicios sobre la persona ni etiquetas diagnósticas: habla de lo que hace y de lo que puede mejorar.','Si es para la familia, lenguaje sencillo, sin siglas ni términos técnicos.']},
+
+/* ---------- MATEMÁTICAS Y CIENCIAS ---------- */
+{id:'problemas',cat:'mat',n:'Problemas con historia',d:'Problemas graduados con una misma historia y su esquema de resolución.',ic:'calculator',kw:'problemas matematicas resolucion operaciones',apps:['agora'],
+ f:[F.curso(),F.text('contenido','Operación o contenido',{req:1,ph:'Ej.: restas con llevadas'}),F.sel('pasos','Número de pasos',['1 paso','2 pasos','3 pasos','Mezcla graduada'],{def:'Mezcla graduada'}),F.text('historia','Tema de la historia',{ph:'Ej.: la feria de Santa Fe'}),F.num('cantidad','Cantidad de problemas',6)],
+ task:v=>`Escribe ${v.cantidad} problemas de matemáticas para ${v.curso} sobre ${v.contenido}, de ${v.pasos}, con una historia sobre ${v.historia||'un tema cercano al alumnado'}.`,
+ r:['Problemas originales con la misma historia o personajes, de más fácil a más difícil.','Datos realistas, cantidades adecuadas al curso y vocabulario sencillo.','Para cada problema, un esquema de resolución: datos, pregunta, operación, solución con unidades y comprobación.','Incluye un problema para que lo invente el alumnado y uno de reto.','Si hay numeración por órdenes de unidades, usa los colores del centro: {colores}. Restas: {restas}.']},
+
+{id:'errores',cat:'mat',n:'Errores típicos',d:'Los errores más frecuentes de un contenido y cómo trabajarlos.',ic:'triangle-alert',kw:'errores frecuentes dificultades oaoa misconceptions',nueva:1,apps:['regletas'],
+ f:[F.curso(),F.text('contenido','Contenido',{req:1,ph:'Ej.: fracciones equivalentes'})],
+ task:v=>`¿Cuáles son los errores más típicos del alumnado de ${v.curso} en «${v.contenido}» y cómo los trabajo?`,
+ r:['Lista los 5 a 8 errores más frecuentes, con un ejemplo real de cada uno.','Para cada error: por qué se produce (qué no ha entendido) y cómo trabajarlo (actividad manipulativa, visual o de diálogo).','Enfoque manipulativo y de comprensión antes que memorístico: en el centro se trabaja con regletas y con el método OAOA.','Termina con 5 actividades cortas para detectar esos errores en una evaluación inicial.']},
+
+{id:'conceptos',cat:'mat',n:'Comprensión de conceptos',d:'Una secuencia manipulativa, gráfica y simbólica para que lo entiendan de verdad.',ic:'lightbulb',kw:'concepto manipulativo regletas abaco cpa comprension',apps:['regletas'],
+ f:[F.curso(),F.text('concepto','Concepto',{req:1,ph:'Ej.: la decena, la multiplicación'}),F.sel('material','Material manipulativo',['Que lo elija la IA','Regletas','Ábaco','Bloques multibase','Material del aula','Sin material'],{full:1})],
+ task:v=>`Diseña una secuencia para que el alumnado de ${v.curso} comprenda «${v.concepto}». Material: ${v.material}.`,
+ r:['Secuencia en tres fases: manipulativa (con material), gráfica (dibujos y esquemas) y simbólica (números y signos).','Incluye preguntas para que el alumnado explique lo que hace («¿Cómo lo sabes?», «¿Hay otra forma?»).','Colores de numeración del centro: {colores}.','Termina con 3 señales de que lo ha entendido de verdad y no solo lo repite.']},
+
+{id:'experimentos',cat:'mat',n:'Experimentos de Conocimiento del Medio',d:'Un experimento seguro con materiales sencillos y ficha de registro.',ic:'flask-conical',kw:'ciencias experimento laboratorio conocimiento medio science',nueva:1,
+ f:[F.curso(),F.text('tema','Tema',{req:1,ph:'Ej.: los estados del agua'}),F.text('materiales','Materiales disponibles',{opc:1,ph:'Ej.: vasos, sal, hielo'}),F.sel('duracion','Duración',DURACION,{def:'45 minutos'}),F.sel('idioma','Idioma',['Castellano','Inglés (bilingüe)','Castellano e inglés'])],
+ task:v=>`Diseña un experimento de Conocimiento del Medio para ${v.curso} sobre «${v.tema}», de ${v.duracion}, en ${v.idioma.toLowerCase()}.${v.materiales?' Materiales disponibles: '+v.materiales+'.':''}`,
+ r:['Experimento seguro para Primaria, con materiales baratos o que haya en el colegio; avisa de cualquier precaución.','Estructura: pregunta de investigación, hipótesis del alumnado, materiales, pasos numerados, qué observar, tabla para anotar resultados, conclusión y explicación científica sencilla.','Si es en inglés: vocabulario clave en una tabla inglés-castellano y frases modelo para expresar resultados.','Incluye una ficha de registro para el alumnado lista para imprimir.']},
+
+/* ---------- CONVIVENCIA ---------- */
+{id:'emocional',cat:'con',n:'Sesión de educación emocional',d:'Una sesión vivencial de emociones conectada con el valor del mes.',ic:'smile',kw:'emociones bienestar sel inteligencia emocional valores',nueva:1,
+ f:[F.curso(),F.sel('emocion','Emoción o habilidad',['Alegría','Tristeza','Enfado','Miedo','Calma y relajación','Autoestima','Empatía','Resolución de conflictos','Escucha activa','Asertividad','Tolerancia a la frustración']),F.sel('duracion','Duración',['30 minutos','45 minutos','1 hora'],{def:'45 minutos'}),F.text('valor','Valor del mes',{full:1,def:'__valor'})],
+ task:v=>`Prepara una sesión de educación emocional de ${v.duracion} para ${v.curso} sobre ${v.emocion.toLowerCase()}.${v.valor?' Valor del mes en el centro: '+v.valor+'.':''}`,
+ r:['Estructura: acogida (5 minutos), actividad principal vivencial, reflexión en círculo con preguntas, compromiso para la semana y cierre tranquilo.','Conecta la sesión con el valor del mes del centro (lema «Un mes, un valor, juntos crecemos»).','Actividades que no obliguen a nadie a contar cosas íntimas; si alguien se emociona, indica cómo acompañarle.','Incluye material imprimible si hace falta (tarjetas o cartel) y una idea para implicar a las familias.']},
+
+{id:'dinamicas',cat:'con',n:'Dinámicas de grupo',d:'Dinámicas para cohesionar el grupo, integrar o prevenir conflictos.',ic:'users-round',kw:'cohesion grupo juegos cooperativos conflictos sociograma',apps:['convivencia','caja'],
+ f:[F.curso(),F.sel('objetivo','Objetivo',['Cohesión del grupo','Integrar a alumnado nuevo','Prevenir o resolver conflictos','Conocerse mejor','Cooperar','Confianza']),F.sel('espacio','Espacio',['Aula','Patio o gimnasio','Cualquiera']),F.sel('duracion','Duración',['15 minutos','30 minutos','45 minutos','1 hora'],{def:'30 minutos'})],
+ task:v=>`Propón dinámicas de grupo para ${v.curso}. Objetivo: ${v.objetivo.toLowerCase()}. Espacio: ${v.espacio.toLowerCase()}. Duración total: ${v.duracion}.`,
+ r:['Propón 4 dinámicas distintas: una de movimiento, una sentada, una cooperativa y una de cierre.','Para cada una: objetivo, materiales, pasos, variante para alumnado con dificultades o TEA y preguntas de reflexión.','Juegos sin eliminación y en los que nadie quede en ridículo.','Indica cuál usarías si en el grupo hay alumnado aislado (por ejemplo, tras ver un sociograma).']}
+];
+
+/* ================= CONSTRUCCIÓN DE PROMPTS ================= */
+const relleno = s => s.replace(/\{(\w+)\}/g,(m,k)=>ficha[k]!==undefined?ficha[k]:m);
+function etapa(curso){
+  if(!curso) return 'Educación Infantil y Primaria';
+  if(curso.startsWith('Infantil')) return 'Educación Infantil';
+  if(curso==='Aula TEA') return 'Educación Especial (aula específica TEA)';
+  return 'Educación Primaria';
+}
+function contexto(curso, generico){
+  const L = [];
+  L.push(`- Eres un maestro o maestra experto en ${etapa(generico?null:curso)} en Andalucía y trabajas en el ${ficha.centro}, en ${ficha.localidad}. ${ficha.contexto}`);
+  L.push('- Normativa: LOMLOE; en Primaria, Decreto 101/2023, de 9 de mayo, y Orden de 30 de mayo de 2023; en Infantil, Decreto 100/2023, de 9 de mayo, y Orden de 30 de mayo de 2023. Usa la terminología andaluza (competencias específicas, criterios de evaluación, saberes básicos, situaciones de aprendizaje, DUA). No inventes códigos: si no estás seguro de uno, escribe [comprobar en la Orden].');
+  L.push(`- Nivel de dificultad: ${ficha.nivel}, salvo que se indique otra cosa.`);
+  L.push('- Escribe en castellano estándar, claro y sencillo.');
+  L.push('- No pidas ni inventes nombres reales de alumnos o alumnas.');
+  const tea = '- Para el aula TEA: frases cortas y literales, sin dobles sentidos, ironías ni metáforas; una instrucción por frase; anticipa la secuencia (primero, después, al final); sugiere pictogramas de ARASAAC entre corchetes, por ejemplo [pictograma: comer]; mucho apoyo visual y rutinas.';
+  const inf = '- Para Educación Infantil: no uses criterios de Primaria; trabaja con las áreas de Infantil (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad), con juego, manipulación y textos muy breves.';
+  if(generico){ L.push(tea.replace('- Para el aula TEA','- Si el curso es el aula TEA')); L.push(inf.replace('- Para Educación Infantil','- Si el curso es de Infantil')); }
+  else { if(curso==='Aula TEA') L.push(tea); if(curso&&curso.startsWith('Infantil')) L.push(inf); }
+  return L.join('\n');
+}
+const FORMATO = 'FORMATO DE LA RESPUESTA: listo para copiar en un documento, con título, apartados con encabezados y listas o tablas cuando ayuden. Si es material para el alumnado, pon primero el material y al final la parte para el docente (soluciones o notas). No repitas estas instrucciones.';
+
+function promptUso(t,v){
+  return `${relleno(t.task(v))}
+
+CONTEXTO (tenlo en cuenta, pero no lo repitas):
+${contexto(v.curso,false)}
+
+INSTRUCCIONES:
+${t.r.map(x=>'- '+relleno(x)).join('\n')}
+
+${FORMATO}`;
+}
+function nombreSkill(t){return 'CapitIA · '+t.n}
+function promptSkill(t){
+  const datos = t.f.filter(c=>c.t!=='tog'||true).map(c=>c.l+(c.opc?' (opcional)':'')).join('; ');
+  return `Quiero crear una skill llamada «${nombreSkill(t)}». Guárdala para usarla siempre que te la pida.
+
+QUÉ HACE: ${t.d}
+
+CONTEXTO FIJO:
+${contexto(null,true)}
+
+CÓMO FUNCIONA:
+- Cuando la use, pregúntame en un solo mensaje, con una lista numerada, los datos que falten: ${datos}. Si ya te los doy en el mensaje, no los vuelvas a preguntar.
+${t.r.map(x=>'- '+relleno(x)).join('\n')}
+
+${FORMATO}`;
+}
+
+/* ================= UTILIDADES ================= */
+const $ = s=>document.querySelector(s);
+const norm = s=>(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc = s=>(s||'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cat = id=>CATS.find(c=>c.id===id);
+function iconos(){ if(window.lucide) lucide.createIcons(); }
+let tTimer;
+function toast(txt,mal){
+  const t=$('#toast'); $('#toastTxt').textContent=txt; t.classList.toggle('mal',!!mal);
+  t.querySelector('[data-lucide]')?.replaceWith(Object.assign(document.createElement('i'),{}));
+  const hueco=t.querySelector('i:not([data-lucide])'); if(hueco){hueco.setAttribute('data-lucide',mal?'circle-alert':'circle-check'); iconos();}
+  t.classList.add('on'); clearTimeout(tTimer); tTimer=setTimeout(()=>t.classList.remove('on'),3200);
+}
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }
+  catch(e){
+    const a=document.createElement('textarea'); a.value=txt; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select(); let ok=false; try{ok=document.execCommand('copy')}catch(_){} a.remove(); return ok;
+  }
+}
+
+/* ================= RENDER PRINCIPAL ================= */
+let filtro = 'todas', busqueda = '';
+function renderTabs(){
+  const tabs = [{id:'todas',n:'Todas',count:TOOLS.length},{id:'favs',n:'Favoritas',count:favs.length,star:1}].concat(CATS.map(c=>({id:c.id,n:c.n,count:TOOLS.filter(t=>t.cat===c.id).length,c:c.c})));
+  $('#tabs').innerHTML = tabs.map(t=>`<button class="tab" role="tab" aria-selected="${filtro===t.id}" data-tab="${t.id}">${t.c?`<span class="c" style="background:${t.c}"></span>`:t.star?'<i data-lucide="star" style="width:16px;height:16px;color:#f59e0b"></i>':'<i data-lucide="layout-grid" style="width:16px;height:16px"></i>'}${t.n}<span class="n">${t.count}</span></button>`).join('');
+}
+function tarjeta(t){
+  const c=cat(t.cat), on=favs.includes(t.id);
+  return `<article class="card" style="--cc:${c.c};--cl:${c.l}">
+    <button class="card-btn" data-abrir="${t.id}" aria-label="Abrir ${esc(t.n)}">
+      <span class="card-ic"><i data-lucide="${t.ic}"></i></span>
+      <h3>${esc(t.n)}</h3>
+      <p>${esc(t.d)}</p>
+      <span class="card-pie">${t.apps?`<span class="chip app"><i data-lucide="app-window"></i>${t.apps.length>1?'+ '+t.apps.length+' apps':'+ '+esc(APP[t.apps[0]].n)}</span>`:''}${t.priv?'<span class="chip"><i data-lucide="shield-check"></i>Sin nombres</span>':''}${t.nueva?'<span class="chip nueva"><i data-lucide="wand-sparkles"></i>Skill nueva</span>':''}</span>
+    </button>
+    <button class="estrella ${on?'on':''}" data-fav="${t.id}" aria-pressed="${on}" aria-label="${on?'Quitar de':'Añadir a'} favoritas: ${esc(t.n)}"><i data-lucide="star"></i></button>
+  </article>`;
+}
+function render(){
+  renderTabs();
+  const q = norm(busqueda).trim();
+  let lista = TOOLS.filter(t=>{
+    if(filtro==='favs' && !favs.includes(t.id)) return false;
+    if(!['todas','favs'].includes(filtro) && t.cat!==filtro) return false;
+    if(q){ const h=norm(t.n+' '+t.d+' '+(t.kw||'')+' '+cat(t.cat).n); return q.split(/\s+/).every(w=>h.includes(w)); }
+    return true;
+  });
+  const cont = $('#contenido');
+  if(!lista.length){
+    cont.innerHTML = filtro==='favs'&&!q
+      ? `<div class="vacio"><i data-lucide="star"></i><b>Aún no tienes favoritas</b>Pulsa la estrella de una herramienta para tenerla siempre a mano.</div>`
+      : `<div class="vacio"><i data-lucide="search-x"></i><b>No hay herramientas con «${esc(busqueda)}»</b>Prueba con otra palabra: lectura, TEA, rúbrica, problemas…</div>`;
+    iconos(); return;
+  }
+  const grupos = (filtro==='todas'||filtro==='favs'||q) ? CATS.filter(c=>lista.some(t=>t.cat===c.id)) : [cat(filtro)];
+  cont.innerHTML = grupos.map(c=>{
+    const ts = lista.filter(t=>t.cat===c.id);
+    return `<section class="seccion" aria-labelledby="h-${c.id}">
+      <div class="sec-h"><span class="sec-ic" style="background:linear-gradient(135deg,${c.c},${c.c2});--cc:${c.c}"><i data-lucide="${c.ic}"></i></span><div><h2 id="h-${c.id}">${c.n}</h2><p>${c.d} · ${ts.length} ${ts.length===1?'herramienta':'herramientas'}</p></div></div>
+      <div class="grid">${ts.map(tarjeta).join('')}</div></section>`;
+  }).join('');
+  iconos();
+}
+
+/* ================= PANEL DE HERRAMIENTA ================= */
+let actual = null, ultimoFoco = null;
+function campoHTML(c,t){
+  const id='f-'+c.k, req=c.req?' required':'', opc=c.opc?' <span class="opc">(opcional)</span>':'';
+  const full=c.full?' full':'';
+  const err=`<span class="err"><i data-lucide="circle-alert"></i>Rellena este campo</span>`;
+  let def = c.def; if(def==='__valor') def = valorDelMes();
+  if(c.t==='curso'){
+    const d = def || LS.get('curso','3.º de Primaria');
+    return `<div class="campo${full}"><label for="${id}">Curso</label><select id="${id}" data-k="curso">${CURSOS.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('')}</select></div>`;
+  }
+  if(c.t==='area'){
+    const d = LS.get('area','Lengua Castellana y Literatura');
+    return `<div class="campo${full}"><label for="${id}">Área</label><select id="${id}" data-k="area"><optgroup label="Primaria">${AREAS_PRI.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('')}</optgroup><optgroup label="Infantil">${AREAS_INF.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('')}</optgroup></select></div>`;
+  }
+  if(c.t==='text') return `<div class="campo${full}"><label for="${id}">${esc(c.l)}${opc}</label><input type="text" id="${id}" data-k="${c.k}" placeholder="${esc(c.ph||'')}" value="${esc(def||'')}"${req}>${err}</div>`;
+  if(c.t==='num') return `<div class="campo${full}"><label for="${id}">${esc(c.l)}</label><input type="number" min="1" max="60" id="${id}" data-k="${c.k}" value="${def}"></div>`;
+  if(c.t==='ta') return `<div class="campo full"><label for="${id}">${esc(c.l)}${opc}</label><textarea id="${id}" data-k="${c.k}" placeholder="${esc(c.ph||'')}"${req}></textarea>${err}</div>`;
+  if(c.t==='sel') return `<div class="campo${full}"><label for="${id}">${esc(c.l)}</label><select id="${id}" data-k="${c.k}">${c.ops.map(x=>`<option${x===c.def?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+  if(c.t==='tog') return `<div class="campo full"><label class="toggle"><input type="checkbox" data-k="${c.k}"${c.def?' checked':''}><span>${esc(c.l)}</span></label></div>`;
+  if(c.t==='checks'){
+    const mini = c.letras ? `<div class="mini-acc"><button type="button" data-letras="todas">Marcar todas</button><button type="button" data-letras="ninguna">Quitar todas</button><button type="button" data-letras="basicas">Solo m, p, l, s</button></div>` : '';
+    return `<div class="campo full" data-checks="${c.k}"><span class="lbl">${esc(c.l)}</span><div class="checks${c.letras?' letras':''}">${c.ops.map(x=>`<label><input type="checkbox" value="${esc(x)}"${c.def.includes(x)?' checked':''}><span>${esc(x)}</span></label>`).join('')}</div>${mini}${err}</div>`;
+  }
+  return '';
+}
+function abrir(id){
+  const t = TOOLS.find(x=>x.id===id); if(!t) return;
+  actual = t; ultimoFoco = document.activeElement;
+  const c = cat(t.cat);
+  const panel = $('#panel');
+  panel.style.setProperty('--cc',c.c); panel.style.setProperty('--cc2',c.c2); panel.style.setProperty('--cl',c.l);
+  $('#pCat').innerHTML = `<i data-lucide="${c.ic}"></i>${c.n}`;
+  $('#pTitulo').textContent = t.n;
+  $('#pDesc').textContent = t.d;
+  let avisos = '';
+  if(t.priv) avisos += `<div class="aviso"><i data-lucide="shield-alert"></i><span>No escribas nombres, apellidos, iniciales ni diagnósticos del alumnado. Describe solo lo que observas.</span></div>`;
+  $('#pCuerpo').innerHTML = avisos + `<div id="avisoTea"></div><form class="campos" id="form" novalidate>${t.f.map(c=>campoHTML(c,t)).join('')}</form>
+    <div class="diferencia">
+      <div class="dif"><b><i data-lucide="send"></i>Usar ahora</b>Copia la petición con tus datos y abre Gemini. Para algo puntual.</div>
+      <div class="dif"><b><i data-lucide="wand-sparkles"></i>Crear Skill</b>Gemini la guarda y la usas siempre que quieras. Se hace una vez.</div>
+    </div>
+    <details class="ver-prompt" id="verPrompt"><summary><i data-lucide="code-xml"></i>Ver la petición que se va a copiar<i data-lucide="chevron-down" class="flecha"></i></summary><pre id="prePrompt"></pre></details>`;
+  $('#pPie').innerHTML = `<button class="bt bt-pri" id="btUsar"><i data-lucide="send"></i>Usar ahora en Gemini</button>
+    <button class="bt bt-sec" id="btSkill"><i data-lucide="wand-sparkles"></i>Crear Skill</button>
+    ${t.apps?`<div class="apps-fila">${t.apps.map(a=>`<a class="bt bt-app" href="${APP[a].u}" target="_blank" rel="noopener"><i data-lucide="app-window"></i>Abrir ${esc(APP[a].n)}<i data-lucide="external-link" style="width:15px;height:15px"></i></a>`).join('')}</div>`:''}`;
+  iconos();
+  avisoTea();
+  $('#form').addEventListener('input',e=>{ e.target.closest('.campo')?.classList.remove('error'); actualizarPrompt(); avisoTea(); });
+  $('#form').addEventListener('change',e=>{ if(e.target.dataset.k==='curso') LS.set('curso',e.target.value); if(e.target.dataset.k==='area') LS.set('area',e.target.value); actualizarPrompt(); avisoTea(); });
+  $('#pCuerpo').querySelectorAll('[data-letras]').forEach(b=>b.onclick=()=>{
+    const m=b.dataset.letras, cajas=$('#form').querySelectorAll('[data-checks="letras"] input');
+    cajas.forEach(x=>x.checked = m==='todas' ? true : m==='ninguna' ? false : ['m','p','l','s'].includes(x.value));
+    actualizarPrompt();
+  });
+  $('#verPrompt').addEventListener('toggle',actualizarPrompt);
+  $('#btUsar').onclick = usar;
+  $('#btSkill').onclick = crearSkill;
+  $('#velo').classList.add('on'); panel.classList.add('on'); panel.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{ const p=$('#form [required]')||$('#form select'); p&&p.focus({preventScroll:true}); },320);
+  history.replaceState(null,'','#'+t.id);
+}
+function avisoTea(){
+  const s=$('#f-curso'); const box=$('#avisoTea'); if(!box) return;
+  box.innerHTML = s&&s.value==='Aula TEA' ? `<div class="aviso tea"><i data-lucide="puzzle"></i><span>Aula TEA: la petición pedirá lenguaje literal, frases cortas, anticipación y pictogramas de ARASAAC.</span></div>` : '';
+  iconos();
+}
+function cerrar(){
+  $('#panel').classList.remove('on'); $('#velo').classList.remove('on'); $('#panel').setAttribute('aria-hidden','true');
+  document.body.style.overflow=''; actual=null; history.replaceState(null,'',location.pathname);
+  ultimoFoco&&ultimoFoco.focus&&ultimoFoco.focus();
+}
+function leer(){
+  const v={};
+  $('#form').querySelectorAll('[data-k]').forEach(el=>{ v[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value.trim(); });
+  $('#form').querySelectorAll('[data-checks]').forEach(g=>{ v[g.dataset.checks] = [...g.querySelectorAll('input:checked')].map(x=>x.value).join(', '); });
+  return v;
+}
+function validar(){
+  let falta=null;
+  actual.f.forEach(c=>{
+    if(!c.req) return;
+    const v = leer()[c.k];
+    if(!v){ const el = c.t==='checks'? $(`[data-checks="${c.k}"]`) : $('#f-'+c.k)?.closest('.campo'); el&&el.classList.add('error'); if(!falta) falta=c; }
+  });
+  if(falta){ const el=c=>c.t==='checks'?$(`[data-checks="${c.k}"] input`):$('#f-'+c.k); el(falta)?.focus(); toast('Falta: '+falta.l.toLowerCase(),true); return false; }
+  return true;
+}
+function actualizarPrompt(){
+  const d=$('#verPrompt'); if(!d||!d.open) return;
+  $('#prePrompt').textContent = promptUso(actual,leer());
+}
+async function usar(){
+  if(!validar()) return;
+  const btn=$('#btUsar'); btn.disabled=true;
+  const txt = promptUso(actual,leer());
+  const w = window.open(GEMINI,'_blank','noopener');
+  const ok = await copiar(txt);
+  btn.disabled=false;
+  if(ok) toast('Petición copiada. Pégala en Gemini (Ctrl + V).');
+  else { $('#verPrompt').open=true; actualizarPrompt(); toast('No se pudo copiar: copia el texto de «Ver la petición».',true); }
+}
+async function crearSkill(){
+  const txt = promptSkill(actual);
+  window.open(GEMINI,'_blank','noopener');
+  const ok = await copiar(txt);
+  if(!ok){ $('#verPrompt').open=true; $('#prePrompt').textContent=txt; toast('No se pudo copiar: copia el texto de «Ver la petición».',true); return; }
+  $('#mSkillNombre').textContent = `«Usa la skill ${nombreSkill(actual)}»`;
+  const ej = {curso:LS.get('curso','3.º de Primaria')};
+  $('#mSkillEj').textContent = `Usa la skill ${nombreSkill(actual)} para ${ej.curso}…`;
+  abrirModal('#mSkill');
+}
+
+/* ================= MODALES ================= */
+let modalFoco=null;
+function abrirModal(sel){ modalFoco=document.activeElement; const m=$(sel); m.classList.add('on'); iconos(); setTimeout(()=>m.querySelector('.caja-pie .bt-azul, .cerrar')?.focus(),60); }
+function cerrarModal(m){ m.classList.remove('on'); modalFoco&&modalFoco.focus&&modalFoco.focus(); }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target.closest('[data-cerrar]')) cerrarModal(m); }));
+$('#mSkillOtra').onclick=()=>window.open(GEMINI,'_blank','noopener');
+
+function abrirFicha(){
+  $('#fichaCampos').innerHTML = FICHA_CAMPOS.map(c=>`<div class="campo${c.full?' full':''}"><label for="fi-${c.k}">${c.l}</label>${c.ta?`<textarea id="fi-${c.k}" rows="${c.k==='valores'?10:3}">${esc(ficha[c.k])}</textarea>`:`<input type="text" id="fi-${c.k}" value="${esc(ficha[c.k])}">`}</div>`).join('');
+  abrirModal('#mFicha');
+}
+$('#btnFicha').onclick=abrirFicha;
+$('#btnAyuda').onclick=()=>abrirModal('#mAyuda');
+$('#fichaGuardar').onclick=()=>{
+  FICHA_CAMPOS.forEach(c=>ficha[c.k]=$('#fi-'+c.k).value.trim()||FICHA_DEF[c.k]);
+  LS.set('ficha',ficha); cerrarModal($('#mFicha')); toast('Ficha de centro guardada');
+};
+$('#fichaReset').onclick=()=>{ ficha=Object.assign({},FICHA_DEF); LS.set('ficha',{}); abrirFicha(); toast('Datos del cole restaurados'); };
+
+/* ================= EVENTOS ================= */
+$('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; filtro=b.dataset.tab; render(); window.scrollTo({top:Math.min(window.scrollY,$('.buscador').offsetTop-80),behavior:'smooth'}); });
+$('#contenido').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){ const id=f.dataset.fav; favs = favs.includes(id)?favs.filter(x=>x!==id):favs.concat(id); LS.set('favs',favs); toast(favs.includes(id)?'Añadida a favoritas':'Quitada de favoritas'); render(); return; }
+  const a=e.target.closest('[data-abrir]'); if(a) abrir(a.dataset.abrir);
+});
+let bTimer; $('#buscar').addEventListener('input',e=>{ clearTimeout(bTimer); bTimer=setTimeout(()=>{ busqueda=e.target.value; render(); },150); });
+$('#velo').onclick=cerrar; $('#pCerrar').onclick=cerrar;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ const m=document.querySelector('.modal.on'); if(m) return cerrarModal(m); if(actual) return cerrar(); }
+  if(e.key==='/' && !/input|textarea|select/i.test(document.activeElement.tagName)){ e.preventDefault(); $('#buscar').focus(); }
+});
+
+/* ================= INICIO ================= */
+$('#contador').textContent = TOOLS.length+' herramientas';
+render();
+if(location.hash && TOOLS.some(t=>'#'+t.id===location.hash)) abrir(location.hash.slice(1));
+if(LS.get('novedad','')!==NOVEDAD.v){ $('#mNovTxt').textContent=NOVEDAD.txt; setTimeout(()=>abrirModal('#mNovedad'),700); LS.set('novedad',NOVEDAD.v); }
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
