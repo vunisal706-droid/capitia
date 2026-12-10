@@ -64,11 +64,12 @@ button{cursor:pointer;border:0;background:none}
 .btn-top [data-lucide]{width:18px;height:18px;color:var(--brand)}
 
 /* ===== Hero ===== */
+@media (min-width:901px){#btnFicha{display:none}}
 main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
-.hero{padding:42px 0 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.hero{padding:30px 0 18px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--brand);box-shadow:var(--sh-card)}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}
-.hero h1{font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.035em;color:var(--navy);margin:16px 0 12px;font-weight:800}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,3.6vw,3rem);line-height:1.02;letter-spacing:-.035em;color:var(--navy);margin:16px 0 12px;font-weight:800}
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,#2952e3 10%,#7c3aed 60%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:1.06rem;color:var(--muted);max-width:56ch}
 .pasos{display:grid;gap:10px}
@@ -87,15 +88,27 @@ main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
 .buscador input:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 5px rgba(99,102,241,.14),0 10px 30px -18px rgba(41,82,227,.5)}
 .buscador kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:2px 8px;background:#fff}
 
-/* ===== Pestañas ===== */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:65px;z-index:20;margin:0 -20px;padding-left:20px;padding-right:20px;background:linear-gradient(180deg,rgba(245,247,255,.95) 70%,rgba(245,247,255,0))}
-.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.88rem;color:var(--ink);transition:all .18s}
-.tab .n{font-size:.72rem;font-weight:800;color:var(--muted);background:#f1f4fb;border-radius:99px;padding:1px 7px}
-.tab .c{width:9px;height:9px;border-radius:50%}
-.tab:hover{border-color:#c7d2fe}
-.tab:active{transform:scale(.97)}
-.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 20px -10px rgba(11,31,77,.6)}
-.tab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+/* ===== Menú lateral ===== */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;align-items:start}
+.lateral{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:16px 12px;margin-top:28px;border-radius:var(--r-lg);background:var(--surface);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh-card);backdrop-filter:blur(10px);scrollbar-width:none}
+.lateral::-webkit-scrollbar{display:none}
+.lat-tit{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
+.lat-tit:first-child{padding-top:0}
+.tab{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border-radius:12px;font-weight:700;font-size:.9rem;color:var(--ink);text-align:left;transition:background .15s,color .15s}
+.tab:hover{background:#f3f5fb}
+.tab:active{transform:scale(.98)}
+.t-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:var(--tl);color:var(--tc);transition:all .15s}
+.t-ic [data-lucide]{width:17px;height:17px}
+.t-n{flex:1;line-height:1.2}
+.tab .n{font-size:.72rem;font-weight:800;color:var(--muted);background:#f1f4fb;border-radius:99px;padding:1px 8px}
+.tab[aria-selected="true"]{background:var(--tl);color:var(--navy)}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--tc)}
+.tab[aria-selected="true"] .t-ic{background:var(--tc);color:#fff}
+.tab[aria-selected="true"] .n{background:#fff;color:var(--tc)}
+.lat-ficha{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#f5f0ff);border:1px solid #e0e7ff;text-align:left;font-weight:800;font-size:.86rem;color:var(--navy);transition:box-shadow .2s}
+.lat-ficha:hover{box-shadow:0 8px 18px -12px rgba(41,82,227,.6)}
+.lat-ficha [data-lucide]{width:20px;height:20px;color:var(--brand);flex-shrink:0}
+.lat-ficha small{display:block;font-weight:600;color:var(--muted);font-size:.74rem}
 
 /* ===== Secciones y tarjetas ===== */
 .seccion{margin-top:26px;animation:sube .35s ease both}
@@ -238,6 +251,17 @@ main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
 footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--brand);font-weight:700;text-decoration:none}
 
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .lateral{position:sticky;top:64px;z-index:20;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;margin:0 -20px;padding:10px 20px;border-radius:0;border:0;border-bottom:1px solid var(--line);background:rgba(245,247,255,.92);box-shadow:none;order:2}
+  .zona{display:contents}
+  .lat-tit,.lat-ficha{display:none}
+  .tab{width:auto;flex-shrink:0;min-height:40px;padding:4px 12px 4px 5px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+  .tab[aria-selected="true"]{border-color:var(--tc)}
+  .tab[aria-selected="true"]::before{display:none}
+  .t-ic{width:28px;height:28px;border-radius:99px}
+  .hero{order:0}.buscador{order:1}#contenido{order:3}
+}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-top:26px}
   .pasos{grid-template-columns:repeat(3,1fr)}
@@ -247,7 +271,6 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 @media (max-width:600px){
   .top-in{padding:10px 14px}
   main{padding:0 14px 70px}
-  .tabs{margin:0 -14px;padding-left:14px;padding-right:14px;top:63px}
   .btn-top .txt{display:none}
   .btn-top{width:42px;padding:0;justify-content:center}
   .marca small{display:none}
@@ -264,7 +287,7 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
   .apps-fila .bt-app [data-lucide]:last-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media print{.aurora,.puntos,.top,.tabs{display:none}}
+@media print{.aurora,.puntos,.top,.lateral{display:none}}
 </style>
 </head>
 <body>
@@ -288,18 +311,16 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 </header>
 
 <main>
+ <div class="layout">
+  <nav class="lateral" id="tabs" role="tablist" aria-label="Categorías" aria-orientation="vertical"></nav>
+  <div class="zona">
   <section class="hero">
     <div>
       <span class="eyebrow"><span class="dot"></span><span id="contador">26 herramientas</span> · hechas para nuestro cole</span>
       <h1>¿Qué preparamos <em>hoy</em>?</h1>
       <p class="lead">Elige una herramienta, rellena cuatro datos y CapitIA te prepara la petición para Gemini, ya ajustada a la normativa andaluza y a nuestro centro.</p>
     </div>
-    <div class="pasos" aria-label="Cómo se usa">
-      <div class="paso"><b>1</b><span>Elige y rellena<small>Curso, área y tema</small></span></div>
-      <div class="paso"><b>2</b><span>Copia y abre Gemini<small>Con un solo botón</small></span></div>
-      <div class="paso"><b>3</b><span>Pega y revisa<small>Tú tienes la última palabra</small></span></div>
-    </div>
-  </section>
+</section>
 
   <div class="buscador">
     <i data-lucide="search"></i>
@@ -307,8 +328,9 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
     <kbd>/</kbd>
   </div>
 
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Categorías"></nav>
   <div id="contenido"></div>
+  </div>
+ </div>
 </main>
 
 <footer>
@@ -408,7 +430,7 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 
 <script>
 /* ================= DATOS DEL CENTRO ================= */
-const NOVEDAD = {v:'2', txt:'Peticiones mejoradas: el resultado sale mejor ordenado (primero el material del alumnado y al final las soluciones) y la IA es más estricta con los códigos del currículo.'};
+const NOVEDAD = {v:'3', txt:'Nuevo menú lateral: las categorías ahora están a la izquierda, más claras y ordenadas.'};
 const GEMINI = 'https://gemini.google.com/app';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FICHA_DEF = {
@@ -734,7 +756,11 @@ async function copiar(txt){
 let filtro = 'todas', busqueda = '';
 function renderTabs(){
   const tabs = [{id:'todas',n:'Todas',count:TOOLS.length},{id:'favs',n:'Favoritas',count:favs.length,star:1}].concat(CATS.map(c=>({id:c.id,n:c.n,count:TOOLS.filter(t=>t.cat===c.id).length,c:c.c})));
-  $('#tabs').innerHTML = tabs.map(t=>`<button class="tab" role="tab" aria-selected="${filtro===t.id}" data-tab="${t.id}">${t.c?`<span class="c" style="background:${t.c}"></span>`:t.star?'<i data-lucide="star" style="width:16px;height:16px;color:#f59e0b"></i>':'<i data-lucide="layout-grid" style="width:16px;height:16px"></i>'}${t.n}<span class="n">${t.count}</span></button>`).join('');
+  const btn = t=>{ const c=cat(t.id); const col=c?c.c:(t.star?'#f59e0b':'#0b1f4d'); const bg=c?c.l:(t.star?'#fff7e6':'#eef1f8'); const ic=c?c.ic:(t.star?'star':'layout-grid');
+    return `<button class="tab" role="tab" aria-selected="${filtro===t.id}" data-tab="${t.id}" style="--tc:${col};--tl:${bg}"><span class="t-ic"><i data-lucide="${ic}"></i></span><span class="t-n">${t.n}</span><span class="n">${t.count}</span></button>`; };
+  $('#tabs').innerHTML = `<p class="lat-tit">Ver</p>${tabs.slice(0,2).map(btn).join('')}<p class="lat-tit">Categorías</p>${tabs.slice(2).map(btn).join('')}
+    <button class="lat-ficha" id="latFicha"><i data-lucide="building-2"></i><span>Ficha de centro<small>Datos que usa la IA</small></span></button>`;
+  const lf=$('#latFicha'); if(lf) lf.onclick=abrirFicha;
 }
 function tarjeta(t){
   const c=cat(t.cat), on=favs.includes(t.id);
@@ -908,7 +934,7 @@ $('#fichaGuardar').onclick=()=>{
 $('#fichaReset').onclick=()=>{ ficha=Object.assign({},FICHA_DEF); LS.set('ficha',{}); abrirFicha(); toast('Datos del cole restaurados'); };
 
 /* ================= EVENTOS ================= */
-$('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; filtro=b.dataset.tab; render(); window.scrollTo({top:Math.min(window.scrollY,$('.buscador').offsetTop-80),behavior:'smooth'}); });
+$('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; filtro=b.dataset.tab; render(); if(window.scrollY>$('#contenido').offsetTop-90) window.scrollTo({top:$('#contenido').offsetTop-90,behavior:'smooth'}); });
 $('#contenido').addEventListener('click',e=>{
   const f=e.target.closest('[data-fav]');
   if(f){ const id=f.dataset.fav; favs = favs.includes(id)?favs.filter(x=>x!==id):favs.concat(id); LS.set('favs',favs); toast(favs.includes(id)?'Añadida a favoritas':'Quitada de favoritas'); render(); return; }
