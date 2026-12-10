@@ -430,7 +430,7 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 
 <script>
 /* ================= DATOS DEL CENTRO ================= */
-const NOVEDAD = {v:'5', txt:'Fichas y Problemas tienen ahora el interruptor «Ambientar en Santa Fe y en la vida del alumnado». Se quitan Conexiones con la vida real y Hazlo cercano.'};
+const NOVEDAD = {v:'6', txt:'Lecturas decodificables: elige «Hasta la letra» y se marcan solas las anteriores. Rúbricas: ahora eliges el número de niveles.'};
 const GEMINI = 'https://gemini.google.com/app';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FICHA_DEF = {
@@ -560,7 +560,7 @@ const TOOLS = [
 
 /* ---------- LECTURA ---------- */
 {id:'decodificables',cat:'lec',n:'Lecturas decodificables',d:'Lecturas que solo usan las letras ya trabajadas, siguiendo el orden de 1.º.',ic:'spell-check',kw:'lectoescritura letras primero 1 pt decodificable silabas',nueva:1,apps:['aulapt'],
- f:[F.checks('letras','Letras ya trabajadas (además de las vocales)',LETRAS,['m','p','l','s','t','d'],{letras:1,req:1}),F.sel('tipo','Tipo de texto',['Palabras','Frases','Cuento corto','Palabras, frases y cuento']),F.sel('extension','Extensión',['Muy corta (5 frases)','Corta (8 a 10 frases)','Media (15 frases)']),F.text('tema','Tema',{opc:1,full:1,ph:'Ej.: la mascota de la clase'})],
+ f:[F.sel('hasta','Hasta la letra (marca solas todas las anteriores)',LETRAS,{def:'d',full:1,noSkill:1}),F.checks('letras','Letras ya trabajadas (además de las vocales)',LETRAS,['m','p','l','s','t','d'],{letras:1,req:1}),F.sel('tipo','Tipo de texto',['Palabras','Frases','Cuento corto','Palabras, frases y cuento']),F.sel('extension','Extensión',['Muy corta (5 frases)','Corta (8 a 10 frases)','Media (15 frases)']),F.text('tema','Tema',{opc:1,full:1,ph:'Ej.: la mascota de la clase'})],
  task:v=>`Escribe una lectura decodificable para 1.º de Primaria (también sirve para PT). Letras ya trabajadas, además de las vocales: ${v.letras}. Tipo: ${v.tipo}. Extensión: ${v.extension}.${v.tema?' Tema: '+v.tema+'.':''}`,
  r:['Usa SOLO palabras formadas con las vocales y las letras indicadas (y la «y» como conjunción). Antes de entregar, revisa palabra por palabra —incluidos artículos, nexos y el título— que no aparece ninguna otra letra y, si alguna palabra no cumple, sustitúyela por otra válida.','Sin sílabas trabadas (pl, br, tr…) salvo que estén entre las letras indicadas.','Frases cortas, con sentido y algo de humor; repite palabras para dar seguridad.','Debajo: lista de las palabras usadas ordenadas por letra, 3 preguntas de comprensión muy sencillas y una propuesta de dibujo.','En el centro se enseña con {escritura}. Orden de las letras en 1.º: {letras}.']},
 
@@ -597,9 +597,9 @@ const TOOLS = [
 
 /* ---------- EVALUACIÓN ---------- */
 {id:'rubricas',cat:'eva',n:'Rúbricas y listas de cotejo',d:'Rúbrica, lista de cotejo o diana de evaluación para cualquier tarea.',ic:'table-2',kw:'rubrica lista cotejo diana evaluacion instrumentos',
- f:[F.curso(),F.area(),F.text('tarea','Tarea que se evalúa',{req:1,full:1,ph:'Ej.: exposición oral sobre un animal'}),F.sel('formato','Formato',['Rúbrica (4 niveles)','Lista de cotejo','Diana de evaluación','Las tres']),F.text('criterio','Criterio de evaluación',{opc:1,ph:'Código o texto'})],
- task:v=>`Crea ${v.formato==='Las tres'?'una rúbrica, una lista de cotejo y una diana de evaluación':'una '+v.formato.toLowerCase()} para evaluar «${v.tarea}» en ${v.area}, ${v.curso}.${v.criterio?' Criterio de evaluación: '+v.criterio+'.':''}`,
- r:['Rúbrica: de 4 a 6 indicadores observables y 4 niveles (insuficiente, suficiente, notable y sobresaliente) con descriptores concretos, no vagos.','Lista de cotejo: de 8 a 10 ítems de sí o no, redactados como conductas observables.','Diana: 5 o 6 ejes en lenguaje del alumnado («He…», «Sé…») para autoevaluación o coevaluación.','Relaciona cada indicador con el criterio de evaluación si se da; si no, propón criterios descriptivos del currículo andaluz de la etapa correspondiente y marca [comprobar código en la Orden].','Añade una versión para el alumnado en lenguaje sencillo.']},
+ f:[F.curso(),F.area(),F.text('tarea','Tarea que se evalúa',{req:1,full:1,ph:'Ej.: exposición oral sobre un animal'}),F.sel('formato','Formato',['Rúbrica','Lista de cotejo','Diana de evaluación','Las tres']),F.sel('niveles','Niveles de la rúbrica',['3','4','5','6'],{def:'4'}),F.text('criterio','Criterio de evaluación',{opc:1,ph:'Código o texto'})],
+ task:v=>`Crea ${v.formato==='Las tres'?'una rúbrica, una lista de cotejo y una diana de evaluación':'una '+v.formato.toLowerCase()} para evaluar «${v.tarea}» en ${v.area}, ${v.curso}.${v.formato==='Rúbrica'||v.formato==='Las tres'?' La rúbrica tendrá '+v.niveles+' niveles de logro.':''}${v.criterio?' Criterio de evaluación: '+v.criterio+'.':''}`,
+ r:['Rúbrica: de 4 a 6 indicadores observables y el número de niveles indicado (por defecto 4: insuficiente, suficiente, notable y sobresaliente; con 3, 5 o 6 niveles, usa nombres claros y ordenados de menor a mayor logro), con descriptores concretos, no vagos.','Lista de cotejo: de 8 a 10 ítems de sí o no, redactados como conductas observables.','Diana: 5 o 6 ejes en lenguaje del alumnado («He…», «Sé…») para autoevaluación o coevaluación.','Relaciona cada indicador con el criterio de evaluación si se da; si no, propón criterios descriptivos del currículo andaluz de la etapa correspondiente y marca [comprobar código en la Orden].','Añade una versión para el alumnado en lenguaje sencillo.']},
 
 {id:'test',cat:'eva',n:'Prueba tipo test',d:'Un examen tipo test con solucionario y tabla de criterios.',ic:'list-checks',kw:'examen test quiz prueba evaluacion kahoot forms',apps:['evalu'],
  f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('numero','Número de preguntas',10),F.sel('opciones','Opciones por pregunta',['3 opciones','4 opciones'])],
@@ -727,7 +727,7 @@ ${formato(t)}`;
 }
 function nombreSkill(t){return 'CapitIA · '+t.n}
 function promptSkill(t){
-  const datos = t.f.filter(c=>c.t!=='tog'||true).map(c=>c.l+(c.opc?' (opcional)':'')).join('; ');
+  const datos = t.f.filter(c=>!c.noSkill).map(c=>c.l+(c.opc?' (opcional)':'')).join('; ');
   return `Quiero crear una skill llamada «${nombreSkill(t)}». Guárdala para usarla siempre que te la pida.
 
 QUÉ HACE: ${t.d}
@@ -867,6 +867,8 @@ function abrir(id){
     actualizarPrompt();
   });
   $('#verPrompt').addEventListener('toggle',actualizarPrompt);
+  const hasta=$('#f-hasta');
+  if(hasta) hasta.addEventListener('change',()=>{ const lim=LETRAS.indexOf(hasta.value); $('#form').querySelectorAll('[data-checks="letras"] input').forEach(x=>x.checked=LETRAS.indexOf(x.value)<=lim); actualizarPrompt(); });
   $('#btUsar').onclick = usar;
   $('#btSkill').onclick = crearSkill;
   $('#velo').classList.add('on'); panel.classList.add('on'); panel.setAttribute('aria-hidden','false');
