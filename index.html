@@ -971,7 +971,12 @@ document.addEventListener('keydown',e=>{
 /* ================= INICIO ================= */
 $('#contador').textContent = TOOLS.length+' herramientas';
 render();
-if(location.hash && TOOLS.some(t=>'#'+t.id===location.hash)) abrir(location.hash.slice(1));
+if(location.hash && TOOLS.some(t=>'#'+t.id===location.hash)){
+  abrir(location.hash.slice(1));
+  const pm=new URLSearchParams(location.search).get('mensaje');
+  const ta=pm&&document.querySelector('#form textarea[data-k]');
+  if(ta){ ta.value=pm; history.replaceState(null,'',location.pathname+location.hash); toast('Texto traído de Capitexto'); }
+}
 if(LS.get('novedad','')!==NOVEDAD.v){ $('#mNovTxt').textContent=NOVEDAD.txt; setTimeout(()=>abrirModal('#mNovedad'),700); LS.set('novedad',NOVEDAD.v); }
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
