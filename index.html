@@ -408,7 +408,7 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 
 <script>
 /* ================= DATOS DEL CENTRO ================= */
-const NOVEDAD = {v:'1', txt:'Llega CapitIA: 26 herramientas de IA para preparar clases, adaptar textos, evaluar y mucho más. Rellena, copia y pega en Gemini.'};
+const NOVEDAD = {v:'2', txt:'Peticiones mejoradas: el resultado sale mejor ordenado (primero el material del alumnado y al final las soluciones) y la IA es más estricta con los códigos del currículo.'};
 const GEMINI = 'https://gemini.google.com/app';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FICHA_DEF = {
@@ -501,7 +501,7 @@ const TOOLS = [
 {id:'desglosar',cat:'prog',n:'Desglosar criterio',d:'Explica en lenguaje sencillo qué tiene que saber hacer el alumnado para cumplir un criterio.',ic:'list-tree',kw:'criterio evaluacion indicadores estandar',
  f:[F.curso(),F.area(),F.ta('criterio','Criterio de evaluación',{req:1,ph:'Pega aquí el texto del criterio o su código (ej.: LCL.2.3.1)'})],
  task:v=>`Desglosa este criterio de evaluación de ${v.area} para ${v.curso}: «${v.criterio}».`,
- r:['Devuelve: 1) el criterio explicado en una frase sencilla para el profesorado; 2) el criterio en lenguaje para el alumnado («Soy capaz de…»); 3) los aprendizajes concretos que hay que trabajar (de 3 a 6), de más fácil a más difícil; 4) qué evidencias observables demuestran que lo ha conseguido; 5) un ejemplo de actividad de evaluación sencilla; 6) indicadores de logro en 4 niveles (insuficiente, suficiente, notable y sobresaliente) en una tabla.','Si solo te doy el código, indica a qué criterio corresponde según la Orden de 30 de mayo de 2023; si no estás seguro, pídeme el texto.']},
+ r:['Devuelve: 1) el criterio explicado en una frase sencilla para el profesorado; 2) el criterio en lenguaje para el alumnado («Soy capaz de…»); 3) los aprendizajes concretos que hay que trabajar (de 3 a 6), de más fácil a más difícil; 4) qué evidencias observables demuestran que lo ha conseguido; 5) un ejemplo de actividad de evaluación sencilla; 6) indicadores de logro en 4 niveles (insuficiente, suficiente, notable y sobresaliente) en una tabla.','Si solo te doy el código, indica a qué criterio corresponde según la Orden de 30 de mayo de 2023 solo si tienes certeza literal; si no estás seguro, pídeme el texto del criterio sin adivinarlo.']},
 
 {id:'grupo',cat:'prog',n:'Trabajo en grupo',d:'Una actividad cooperativa con un rol para cada miembro del grupo.',ic:'users',kw:'cooperativo equipos roles',
  f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.sel('tamano','Alumnos por grupo',['2','3','4','5'],{def:'4'}),F.sel('duracion','Duración',DURACION,{def:'45 minutos'})],
@@ -538,7 +538,7 @@ const TOOLS = [
 {id:'decodificables',cat:'lec',n:'Lecturas decodificables',d:'Lecturas que solo usan las letras ya trabajadas, siguiendo el orden de 1.º.',ic:'spell-check',kw:'lectoescritura letras primero 1 pt decodificable silabas',nueva:1,apps:['aulapt'],
  f:[F.checks('letras','Letras ya trabajadas (además de las vocales)',LETRAS,['m','p','l','s','t','d'],{letras:1,req:1}),F.sel('tipo','Tipo de texto',['Palabras','Frases','Cuento corto','Palabras, frases y cuento']),F.sel('extension','Extensión',['Muy corta (5 frases)','Corta (8 a 10 frases)','Media (15 frases)']),F.text('tema','Tema',{opc:1,full:1,ph:'Ej.: la mascota de la clase'})],
  task:v=>`Escribe una lectura decodificable para 1.º de Primaria (también sirve para PT). Letras ya trabajadas, además de las vocales: ${v.letras}. Tipo: ${v.tipo}. Extensión: ${v.extension}.${v.tema?' Tema: '+v.tema+'.':''}`,
- r:['Usa SOLO palabras formadas con las vocales y las letras indicadas (y la «y» como conjunción). Antes de entregar, revisa palabra por palabra que no aparece ninguna otra letra y, si alguna no cumple, cámbiala.','Sin sílabas trabadas (pl, br, tr…) salvo que estén entre las letras indicadas.','Frases cortas, con sentido y algo de humor; repite palabras para dar seguridad.','Debajo: lista de las palabras usadas ordenadas por letra, 3 preguntas de comprensión muy sencillas y una propuesta de dibujo.','En el centro se enseña con {escritura}. Orden de las letras en 1.º: {letras}.']},
+ r:['Usa SOLO palabras formadas con las vocales y las letras indicadas (y la «y» como conjunción). Antes de entregar, revisa palabra por palabra —incluidos artículos, nexos y el título— que no aparece ninguna otra letra y, si alguna palabra no cumple, sustitúyela por otra válida.','Sin sílabas trabadas (pl, br, tr…) salvo que estén entre las letras indicadas.','Frases cortas, con sentido y algo de humor; repite palabras para dar seguridad.','Debajo: lista de las palabras usadas ordenadas por letra, 3 preguntas de comprensión muy sencillas y una propuesta de dibujo.','En el centro se enseña con {escritura}. Orden de las letras en 1.º: {letras}.']},
 
 {id:'preguntas',cat:'lec',n:'Preguntas sobre un texto',d:'Preguntas de comprensión literal, inferencial y crítica de un texto tuyo.',ic:'message-circle-question',kw:'comprension lectora literal inferencial critica',apps:['agora','registro'],
  f:[F.ta('texto','Texto',{req:1,ph:'Pega aquí el texto'}),F.curso(),F.num('numero','Número de preguntas',8),F.checks('tipos','Tipos de preguntas',['Literales','Inferenciales','Críticas o de opinión','De vocabulario'],['Literales','Inferenciales','Críticas o de opinión']),F.sel('formato','Formato',['Mezcla de tipo test y respuesta corta','Solo tipo test','Solo respuesta corta'],{full:1})],
@@ -559,7 +559,7 @@ const TOOLS = [
 {id:'fichas',cat:'act',n:'Generador de fichas',d:'Una ficha imprimible sobre cualquier tema, con solucionario.',ic:'file-text',kw:'ficha worksheet ejercicios imprimir',apps:['agora'],
  f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.checks('tipos','Tipos de actividades',['Unir con flechas','Completar huecos','Verdadero o falso','Respuesta corta','Ordenar','Dibujar o colorear','Sopa de letras','Problemas'],['Unir con flechas','Completar huecos','Respuesta corta']),F.num('numero','Número de ejercicios',6),F.tog('soluciones','Incluir solucionario')],
  task:v=>`Crea una ficha de ${v.area} para ${v.curso} sobre «${v.tema}» con ${v.numero} ejercicios de estos tipos: ${v.tipos}.${v.soluciones?' Incluye el solucionario en hoja aparte.':''}`,
- r:['Ficha lista para imprimir en folio vertical: título, nombre y fecha, e instrucciones cortas que empiecen por un verbo (Une, Completa, Rodea…).','Ejercicios de más fácil a más difícil; el primero, para que todos tengan éxito.','Si hay numeración por órdenes de unidades, usa los colores del centro: {colores}.','Al final, una autoevaluación con 3 caritas.']},
+ r:['Ficha lista para imprimir en folio vertical: título, nombre y fecha, e instrucciones cortas que empiecen por un verbo (Une, Completa, Rodea…).','Ejercicios de más fácil a más difícil; el primero, para que todos tengan éxito.','Si hay numeración por órdenes de unidades, usa los colores del centro: {colores}.','Al final de la ficha del alumnado, incluye una autoevaluación con 3 caritas.']},
 
 {id:'youtube',cat:'act',n:'Vídeo de YouTube a ficha',d:'Preguntas para antes, durante y después de ver un vídeo.',ic:'clapperboard',kw:'video youtube visionado preguntas',nueva:1,
  f:[F.text('url','Enlace del vídeo',{req:1,full:1,ph:'https://www.youtube.com/watch?v=…'}),F.curso(),F.num('numero','Número de preguntas',8),F.checks('momentos','Momentos',['Antes de ver','Mientras lo ve','Después de ver','Vocabulario'],['Antes de ver','Mientras lo ve','Después de ver'])],
@@ -569,23 +569,23 @@ const TOOLS = [
 {id:'vidareal',cat:'act',n:'Conexiones con la vida real',d:'Ejemplos reales del tema para que el alumnado vea para qué sirve.',ic:'globe',kw:'contexto real motivacion entorno santa fe',
  f:[F.curso(),F.area(),F.text('tema','Tema',{req:1,full:1}),F.tog('entorno','Usar el entorno de nuestra localidad y de la provincia')],
  task:v=>`Busca conexiones con la vida real del tema «${v.tema}» (${v.area}, ${v.curso}).${v.entorno?' Usa el entorno de {localidad}.':''}`,
- r:['Da 6 ejemplos de dónde aparece el tema en la vida diaria del alumnado (casa, barrio, tiendas, deporte, juegos y trabajos de las familias).','Si se pide el entorno: ejemplos de {localidad} y la provincia de Granada (la Vega, monumentos, fiestas, comercios, el campo…), sin inventar datos concretos que no conozcas con seguridad.','Para cada ejemplo, una pregunta para lanzar en clase y una mini actividad o salida posible.']},
+ r:['Da 6 ejemplos de dónde aparece el tema en la vida diaria del alumnado (casa, barrio, tiendas, deporte, juegos y trabajos de las familias).','Si se pide el entorno: incluye ejemplos cercanos de {localidad} y la provincia de Granada (la Vega, monumentos, fiestas, comercios, el campo…), sin inventar datos concretos que no conozcas con seguridad.','Para cada ejemplo, una pregunta para lanzar en clase y una mini actividad o salida posible.']},
 
 {id:'cercano',cat:'act',n:'Hazlo cercano al alumnado',d:'Presenta un tema a partir de los intereses y las culturas de tu clase.',ic:'heart-handshake',kw:'intereses motivacion relevante culturas',
  f:[F.curso(),F.text('tema','Tema',{req:1}),F.text('intereses','Intereses de la clase',{ph:'Ej.: fútbol, videojuegos, animales, música'}),F.tog('diversidad','Tener en cuenta la diversidad cultural del grupo')],
  task:v=>`Dame ideas para presentar el tema «${v.tema}» a ${v.curso} partiendo de estos intereses: ${v.intereses||'los habituales de su edad'}.${v.diversidad?' Ten en cuenta la diversidad cultural del grupo.':''}`,
- r:['Propón 5 ideas (ejemplos, problemas, juegos o retos) que usen los intereses indicados.','Si se pide diversidad cultural: referencias a las culturas de origen de las familias y a la cultura gitana, siempre en positivo y sin estereotipos.','Una de las ideas debe poder hacerse en 10 minutos sin preparar materiales.']},
+ r:['Propón 5 ideas (ejemplos, problemas, juegos o retos) que usen los intereses indicados.','Si se pide diversidad cultural: incluye referencias naturales y respetuosas a las culturas de origen de las familias y a la cultura gitana, siempre en positivo y sin estereotipos.','Una de las ideas debe poder hacerse en 10 minutos sin preparar materiales.']},
 
 {id:'concurso',cat:'act',n:'Juego de repaso tipo concurso',d:'Un tablero de preguntas por categorías y puntos para la pizarra digital.',ic:'trophy',kw:'jeopardy juego repaso concurso gamificacion',apps:['portal','escape'],
  f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('categorias','Categorías',4),F.num('preguntas','Preguntas por categoría',4)],
  task:v=>`Crea un juego de repaso tipo concurso para ${v.curso} de ${v.area} sobre «${v.tema}», con ${v.categorias} categorías y ${v.preguntas} preguntas por categoría.`,
- r:['Tablero con las categorías en columnas y preguntas de 100, 200, 300… puntos, de menor a mayor dificultad.','Cada pregunta con su respuesta; respuestas cortas que se puedan corregir al momento.','Incluye una pregunta comodín final de doble puntuación y normas sencillas para jugar por equipos en la pizarra digital.','Al final, ofréceme convertirlo en un juego interactivo con Canvas.']},
+ r:['Tablero con las categorías en columnas y preguntas de 100, 200, 300… puntos, de menor a mayor dificultad dentro de un nivel accesible.','Cada pregunta con su respuesta; respuestas cortas que se puedan corregir al momento.','Incluye una pregunta comodín final de doble puntuación y normas sencillas para jugar por equipos en la pizarra digital.','Al final, ofréceme convertirlo en un juego interactivo con Canvas.']},
 
 /* ---------- EVALUACIÓN ---------- */
 {id:'rubricas',cat:'eva',n:'Rúbricas y listas de cotejo',d:'Rúbrica, lista de cotejo o diana de evaluación para cualquier tarea.',ic:'table-2',kw:'rubrica lista cotejo diana evaluacion instrumentos',
  f:[F.curso(),F.area(),F.text('tarea','Tarea que se evalúa',{req:1,full:1,ph:'Ej.: exposición oral sobre un animal'}),F.sel('formato','Formato',['Rúbrica (4 niveles)','Lista de cotejo','Diana de evaluación','Las tres']),F.text('criterio','Criterio de evaluación',{opc:1,ph:'Código o texto'})],
  task:v=>`Crea ${v.formato==='Las tres'?'una rúbrica, una lista de cotejo y una diana de evaluación':'una '+v.formato.toLowerCase()} para evaluar «${v.tarea}» en ${v.area}, ${v.curso}.${v.criterio?' Criterio de evaluación: '+v.criterio+'.':''}`,
- r:['Rúbrica: de 4 a 6 indicadores observables y 4 niveles (insuficiente, suficiente, notable y sobresaliente) con descriptores concretos, no vagos.','Lista de cotejo: de 8 a 10 ítems de sí o no, redactados como conductas observables.','Diana: 5 o 6 ejes en lenguaje del alumnado («He…», «Sé…») para autoevaluación o coevaluación.','Relaciona cada indicador con el criterio de evaluación si se da; si no, propón criterios del currículo andaluz y marca [comprobar en la Orden].','Añade una versión para el alumnado en lenguaje sencillo.']},
+ r:['Rúbrica: de 4 a 6 indicadores observables y 4 niveles (insuficiente, suficiente, notable y sobresaliente) con descriptores concretos, no vagos.','Lista de cotejo: de 8 a 10 ítems de sí o no, redactados como conductas observables.','Diana: 5 o 6 ejes en lenguaje del alumnado («He…», «Sé…») para autoevaluación o coevaluación.','Relaciona cada indicador con el criterio de evaluación si se da; si no, propón criterios descriptivos del currículo andaluz de la etapa correspondiente y marca [comprobar código en la Orden].','Añade una versión para el alumnado en lenguaje sencillo.']},
 
 {id:'test',cat:'eva',n:'Prueba tipo test',d:'Un examen tipo test con solucionario y tabla de criterios.',ic:'list-checks',kw:'examen test quiz prueba evaluacion kahoot forms',apps:['evalu'],
  f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('numero','Número de preguntas',10),F.sel('opciones','Opciones por pregunta',['3 opciones','4 opciones'])],
@@ -616,7 +616,7 @@ const TOOLS = [
 {id:'experimentos',cat:'mat',n:'Experimentos de Conocimiento del Medio',d:'Un experimento seguro con materiales sencillos y ficha de registro.',ic:'flask-conical',kw:'ciencias experimento laboratorio conocimiento medio science',nueva:1,
  f:[F.curso(),F.text('tema','Tema',{req:1,ph:'Ej.: los estados del agua'}),F.text('materiales','Materiales disponibles',{opc:1,ph:'Ej.: vasos, sal, hielo'}),F.sel('duracion','Duración',DURACION,{def:'45 minutos'}),F.sel('idioma','Idioma',['Castellano','Inglés (bilingüe)','Castellano e inglés'])],
  task:v=>`Diseña un experimento de Conocimiento del Medio para ${v.curso} sobre «${v.tema}», de ${v.duracion}, en ${v.idioma.toLowerCase()}.${v.materiales?' Materiales disponibles: '+v.materiales+'.':''}`,
- r:['Experimento seguro para Primaria, con materiales baratos o que haya en el colegio; avisa de cualquier precaución.','Estructura: pregunta de investigación, hipótesis del alumnado, materiales, pasos numerados, qué observar, tabla para anotar resultados, conclusión y explicación científica sencilla.','Si es en inglés: vocabulario clave en una tabla inglés-castellano y frases modelo para expresar resultados.','Incluye una ficha de registro para el alumnado lista para imprimir.']},
+ r:['Experimento seguro para Infantil o Primaria, con materiales baratos o que haya en el colegio; avisa de cualquier precaución.','Estructura: pregunta de investigación, hipótesis del alumnado, materiales, pasos numerados, qué observar, tabla para anotar resultados, conclusión y explicación científica sencilla.','Si es en inglés: vocabulario clave en una tabla inglés-castellano y frases modelo para expresar resultados.','Incluye una ficha de registro para el alumnado lista para imprimir.']},
 
 /* ---------- CONVIVENCIA ---------- */
 {id:'emocional',cat:'con',n:'Sesión de educación emocional',d:'Una sesión vivencial de emociones conectada con el valor del mes.',ic:'smile',kw:'emociones bienestar sel inteligencia emocional valores',nueva:1,
@@ -630,6 +630,31 @@ const TOOLS = [
  r:['Propón 4 dinámicas distintas: una de movimiento, una sentada, una cooperativa y una de cierre.','Para cada una: objetivo, materiales, pasos, variante para alumnado con dificultades o TEA y preguntas de reflexión.','Juegos sin eliminación y en los que nadie quede en ridículo.','Indica cuál usarías si en el grupo hay alumnado aislado (por ejemplo, tras ver un sociograma).']}
 ];
 
+
+/* Ajustes por herramienta (revisión de prompts) */
+const G='mantén una progresión graduada sin saltos bruscos de complejidad';
+const AJUSTES = {
+  abp:{norma:'codigos',nivel:'si hay retos o niveles progresivos, mantén un acceso escalonado sin disparar la complejidad',fmt:'Si se incluyen plantillas o materiales para el alumnado, ponlos en un bloque diferenciado al final.'},
+  desglosar:{norma:'codigos'},
+  grupo:{fmt:'Pon primero el material imprimible para el alumnado (tarjetas de rol y autoevaluación) y después la guía paso a paso para el docente.'},
+  adaptar:{fmt:'Pon primero el texto adaptado, el vocabulario y las preguntas para el alumnado, y al final las soluciones o notas para el docente.'},
+  apoyos:{fmt:'Pon primero el material listo para el alumnado y al final las respuestas orientativas o notas para el docente.'},
+  historias:{norma:'corta',fmt:'Pon primero la historia social lista para imprimir para el alumnado y al final las notas de uso para el docente o la familia.'},
+  decodificables:{norma:'no',fmt:'Pon primero la lectura, las preguntas y la propuesta de dibujo para el alumnado, y al final la lista de palabras y notas para el docente.'},
+  preguntas:{nivel:G,fmt:'Pon primero las preguntas para el alumnado y al final el solucionario y la rúbrica para el docente.'},
+  vocabulario:{fmt:'Pon primero el texto, la tabla de vocabulario y las actividades para el alumnado, y al final el solucionario para el docente.'},
+  trabalenguas:{norma:'no',nivel:G,fmt:'Pon primero los trabalenguas para el alumnado y al final las propuestas de juego en clase para el docente.'},
+  fichas:{nivel:G,fmt:'Pon primero la ficha completa para el alumnado y, si se pide, el solucionario para el docente en un apartado separado al final.'},
+  youtube:{fmt:'Pon primero la ficha de preguntas para el alumnado y al final el resumen del vídeo y el solucionario para el docente.'},
+  concurso:{nivel:G,fmt:'Pon primero el tablero y las normas del juego, y después el listado completo de preguntas con sus respuestas para el docente.'},
+  rubricas:{norma:'codigos',fmt:'Pon primero el instrumento técnico para el docente y después la versión sencilla para el alumnado.'},
+  test:{norma:'codigos',fmt:'Pon primero la prueba para el alumnado y al final el solucionario y la tabla curricular para el docente.'},
+  problemas:{nivel:'mantén una progresión escalonada sin disparar la complejidad en el reto final',fmt:'Pon primero los enunciados para el alumnado y al final los esquemas de resolución y soluciones para el docente.'},
+  experimentos:{fmt:'Pon primero la ficha de registro para el alumnado y después el guion completo y la explicación científica para el docente.'},
+  emocional:{fmt:'Si se incluye material imprimible para el alumnado, ponlo en un apartado diferenciado al final.'}
+};
+TOOLS.forEach(t=>Object.assign(t,AJUSTES[t.id]||{}));
+
 /* ================= CONSTRUCCIÓN DE PROMPTS ================= */
 const relleno = s => s.replace(/\{(\w+)\}/g,(m,k)=>ficha[k]!==undefined?ficha[k]:m);
 function etapa(curso){
@@ -638,31 +663,34 @@ function etapa(curso){
   if(curso==='Aula TEA') return 'Educación Especial (aula específica TEA)';
   return 'Educación Primaria';
 }
-function contexto(curso, generico){
+function contexto(t, curso, generico){
   const L = [];
   L.push(`- Eres un maestro o maestra experto en ${etapa(generico?null:curso)} en Andalucía y trabajas en el ${ficha.centro}, en ${ficha.localidad}. ${ficha.contexto}`);
-  L.push('- Normativa: LOMLOE; en Primaria, Decreto 101/2023, de 9 de mayo, y Orden de 30 de mayo de 2023; en Infantil, Decreto 100/2023, de 9 de mayo, y Orden de 30 de mayo de 2023. Usa la terminología andaluza (competencias específicas, criterios de evaluación, saberes básicos, situaciones de aprendizaje, DUA). No inventes códigos: si no estás seguro de uno, escribe [comprobar en la Orden].');
-  L.push(`- Nivel de dificultad: ${ficha.nivel}, salvo que se indique otra cosa.`);
+  const nor = '- Normativa: LOMLOE; en Primaria, Decreto 101/2023, de 9 de mayo, y Orden de 30 de mayo de 2023; en Infantil, Decreto 100/2023, de 9 de mayo, y Orden de 30 de mayo de 2023.';
+  const ter = ' Usa la terminología andaluza (competencias específicas, criterios de evaluación, saberes básicos, situaciones de aprendizaje, DUA).';
+  const cod = ' No inventes ni aproximes códigos curriculares: escribe solo el texto descriptivo del criterio o saber y añade [comprobar código en la Orden] salvo que tengas certeza literal del código exacto.';
+  if(t.norma!=='no') L.push(nor + (t.norma==='corta'?'':ter) + (t.norma==='codigos'?cod:''));
+  L.push(`- Nivel de dificultad: ${ficha.nivel}, salvo que se indique otra cosa${t.nivel?'; '+t.nivel:''}.`);
   L.push('- Escribe en castellano estándar, claro y sencillo.');
   L.push('- No pidas ni inventes nombres reales de alumnos o alumnas.');
   const tea = '- Para el aula TEA: frases cortas y literales, sin dobles sentidos, ironías ni metáforas; una instrucción por frase; anticipa la secuencia (primero, después, al final); sugiere pictogramas de ARASAAC entre corchetes, por ejemplo [pictograma: comer]; mucho apoyo visual y rutinas.';
-  const inf = '- Para Educación Infantil: no uses criterios de Primaria; trabaja con las áreas de Infantil (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad), con juego, manipulación y textos muy breves.';
+  const inf = '- Para Educación Infantil: aplica el currículo de Infantil (Decreto 100/2023 y Orden de 30 de mayo de 2023) y sus áreas (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad), sin mezclar criterios de Primaria, con enfoque lúdico, manipulativo y textos muy breves.';
   if(generico){ L.push(tea.replace('- Para el aula TEA','- Si el curso es el aula TEA')); L.push(inf.replace('- Para Educación Infantil','- Si el curso es de Infantil')); }
   else { if(curso==='Aula TEA') L.push(tea); if(curso&&curso.startsWith('Infantil')) L.push(inf); }
   return L.join('\n');
 }
-const FORMATO = 'FORMATO DE LA RESPUESTA: listo para copiar en un documento, con título, apartados con encabezados y listas o tablas cuando ayuden. Si es material para el alumnado, pon primero el material y al final la parte para el docente (soluciones o notas). No repitas estas instrucciones.';
+const formato = t => 'FORMATO DE LA RESPUESTA: listo para copiar en un documento, con título, apartados con encabezados y listas o tablas cuando ayuden.' + (t.fmt?' '+t.fmt:'') + ' No repitas estas instrucciones.';
 
 function promptUso(t,v){
   return `${relleno(t.task(v))}
 
 CONTEXTO (tenlo en cuenta, pero no lo repitas):
-${contexto(v.curso,false)}
+${contexto(t,v.curso,false)}
 
 INSTRUCCIONES:
 ${t.r.map(x=>'- '+relleno(x)).join('\n')}
 
-${FORMATO}`;
+${formato(t)}`;
 }
 function nombreSkill(t){return 'CapitIA · '+t.n}
 function promptSkill(t){
@@ -672,13 +700,13 @@ function promptSkill(t){
 QUÉ HACE: ${t.d}
 
 CONTEXTO FIJO:
-${contexto(null,true)}
+${contexto(t,null,true)}
 
 CÓMO FUNCIONA:
 - Cuando la use, pregúntame en un solo mensaje, con una lista numerada, los datos que falten: ${datos}. Si ya te los doy en el mensaje, no los vuelvas a preguntar.
 ${t.r.map(x=>'- '+relleno(x)).join('\n')}
 
-${FORMATO}`;
+${formato(t)}`;
 }
 
 /* ================= UTILIDADES ================= */
