@@ -430,7 +430,7 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none}
 
 <script>
 /* ================= DATOS DEL CENTRO ================= */
-const NOVEDAD = {v:'7', txt:'Ahora, al terminar, Gemini te pregunta si quieres el resultado listo para imprimir o guardar en PDF.'};
+const NOVEDAD = {v:'8', txt:'Ahora, al terminar, Gemini te pregunta si quieres el resultado listo para imprimir o guardar en PDF.'};
 const GEMINI = 'https://gemini.google.com/app';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FICHA_DEF = {
@@ -593,7 +593,7 @@ const TOOLS = [
 {id:'concurso',cat:'act',n:'Juego de repaso tipo concurso',d:'Un tablero de preguntas por categorías y puntos para la pizarra digital.',ic:'trophy',kw:'jeopardy juego repaso concurso gamificacion',apps:['portal','escape'],
  f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('categorias','Categorías',4),F.num('preguntas','Preguntas por categoría',4)],
  task:v=>`Crea un juego de repaso tipo concurso para ${v.curso} de ${v.area} sobre «${v.tema}», con ${v.categorias} categorías y ${v.preguntas} preguntas por categoría.`,
- r:['Tablero con las categorías en columnas y preguntas de 100, 200, 300… puntos, de menor a mayor dificultad dentro de un nivel accesible.','Cada pregunta con su respuesta; respuestas cortas que se puedan corregir al momento.','Incluye una pregunta comodín final de doble puntuación y normas sencillas para jugar por equipos en la pizarra digital.','Al final, ofréceme convertirlo en un juego interactivo con Canvas.']},
+ r:['Tablero con las categorías en columnas y preguntas de 100, 200, 300… puntos, de menor a mayor dificultad dentro de un nivel accesible.','Cada pregunta con su respuesta; respuestas cortas que se puedan corregir al momento.','Incluye una pregunta comodín final de doble puntuación y normas sencillas para jugar por equipos en la pizarra digital.']},
 
 /* ---------- EVALUACIÓN ---------- */
 {id:'rubricas',cat:'eva',n:'Rúbricas y listas de cotejo',d:'Rúbrica, lista de cotejo o diana de evaluación para cualquier tarea.',ic:'table-2',kw:'rubrica lista cotejo diana evaluacion instrumentos',
@@ -604,7 +604,7 @@ const TOOLS = [
 {id:'test',cat:'eva',n:'Prueba tipo test',d:'Un examen tipo test con solucionario y tabla de criterios.',ic:'list-checks',kw:'examen test quiz prueba evaluacion kahoot forms',apps:['evalu'],
  f:[F.curso(),F.area(),F.text('tema','Tema o unidad',{req:1,full:1}),F.num('numero','Número de preguntas',10),F.sel('opciones','Opciones por pregunta',['3 opciones','4 opciones'])],
  task:v=>`Crea una prueba tipo test de ${v.numero} preguntas con ${v.opciones} para ${v.curso} de ${v.area} sobre «${v.tema}».`,
- r:['Una sola respuesta correcta por pregunta y distractores creíbles basados en errores típicos.','Mezcla preguntas de recordar, comprender y aplicar; ninguna con trampa ni con «todas» o «ninguna es correcta».','Enunciados cortos y claros, de nivel {nivel}.','Al final: solucionario y una tabla con cada pregunta, su saber básico y su criterio de evaluación.','Ofréceme después pasarla a formato para Google Forms o Kahoot.']},
+ r:['Una sola respuesta correcta por pregunta y distractores creíbles basados en errores típicos.','Mezcla preguntas de recordar, comprender y aplicar; ninguna con trampa ni con «todas» o «ninguna es correcta».','Enunciados cortos y claros, de nivel {nivel}.','Al final: solucionario y una tabla con cada pregunta, su saber básico y su criterio de evaluación.']},
 
 {id:'observaciones',cat:'eva',n:'Observaciones para el boletín',d:'Comentarios de evaluación con fortalezas y propuestas de mejora.',ic:'clipboard-pen',kw:'boletin seneca observaciones informe familias comentarios',priv:1,nueva:1,
  f:[F.curso(),F.area(),F.sel('evaluacion','Evaluación',['1.ª evaluación','2.ª evaluación','3.ª evaluación','Evaluación ordinaria (final)']),F.sel('tono','Para quién',['Para la familia (lenguaje cercano)','Técnico (para el expediente)']),F.checks('fuertes','Fortalezas',ASPECTOS,[]),F.checks('mejora','Aspectos a mejorar',ASPECTOS,[]),F.ta('notas','Algo más que quieras decir',{opc:1,ph:'Sin nombres. Ej.: ha mejorado mucho desde octubre.'})],
@@ -676,9 +676,9 @@ const AJUSTES = {
   trabalenguas:{norma:'no',nivel:G,fmt:'Pon primero los trabalenguas para el alumnado y al final las propuestas de juego en clase para el docente.'},
   fichas:{nivel:G,fmt:'Pon primero la ficha completa para el alumnado y, si se pide, el solucionario para el docente en un apartado separado al final.'},
   youtube:{fmt:'Pon primero la ficha de preguntas para el alumnado y al final el resumen del vídeo y el solucionario para el docente.'},
-  concurso:{nivel:G,fmt:'Pon primero el tablero y las normas del juego, y después el listado completo de preguntas con sus respuestas para el docente.'},
+  concurso:{final:'o como juego interactivo en Canvas para la pizarra digital',nivel:G,fmt:'Pon primero el tablero y las normas del juego, y después el listado completo de preguntas con sus respuestas para el docente.'},
   rubricas:{norma:'codigos',fmt:'Pon primero el instrumento técnico para el docente y después la versión sencilla para el alumnado.'},
-  test:{norma:'codigos',fmt:'Pon primero la prueba para el alumnado y al final el solucionario y la tabla curricular para el docente.'},
+  test:{final:'o en formato para Google Forms o Kahoot',norma:'codigos',fmt:'Pon primero la prueba para el alumnado y al final el solucionario y la tabla curricular para el docente.'},
   problemas:{nivel:'mantén una progresión escalonada sin disparar la complejidad en el reto final',fmt:'Pon primero los enunciados para el alumnado y al final los esquemas de resolución y soluciones para el docente.'},
   experimentos:{fmt:'Pon primero la ficha de registro para el alumnado y después el guion completo y la explicación científica para el docente.'},
   restaurativa:{norma:'no',fmt:'Pon primero la ficha para el alumnado lista para imprimir y al final la guía para el docente.'},
@@ -712,8 +712,8 @@ function contexto(t, curso, generico){
   else { if(curso==='Aula TEA') L.push(tea); if(curso&&curso.startsWith('Infantil')) L.push(inf); }
   return L.join('\n');
 }
-const PDF = 'AL TERMINAR: pregúntame en una sola línea si quiero que me lo prepares en Canvas como documento listo para imprimir o guardar en PDF. Si digo que sí, créalo en Canvas como página en folio A4 vertical, con diseño limpio y claro, tablas con bordes, el material del alumnado y la parte del docente en hojas separadas (con salto de página entre ellas) y un botón arriba «Imprimir / Guardar PDF» que llame a window.print() y que no salga al imprimir.';
-const formato = t => 'FORMATO DE LA RESPUESTA: listo para copiar en un documento, con título, apartados con encabezados y listas o tablas cuando ayuden.' + (t.fmt?' '+t.fmt:'') + ' No repitas estas instrucciones.\n\n' + PDF;
+const PDF = t => 'AL TERMINAR: haz una sola pregunta final, en una línea: si quiero que me lo prepares en Canvas como documento listo para imprimir o guardar en PDF' + (t.final?', '+t.final:'') + '. No ofrezcas otras opciones distintas. Si elijo el PDF, créalo en Canvas como página en folio A4 vertical, con diseño limpio y claro, tablas con bordes, el material del alumnado y la parte del docente en hojas separadas (con salto de página entre ellas) y un botón arriba «Imprimir / Guardar PDF» que llame a window.print() y que no salga al imprimir.';
+const formato = t => 'FORMATO DE LA RESPUESTA: listo para copiar en un documento, con título, apartados con encabezados y listas o tablas cuando ayuden.' + (t.fmt?' '+t.fmt:'') + ' No repitas estas instrucciones.\n\n' + PDF(t);
 
 function promptUso(t,v){
   return `${relleno(t.task(v)).replace(/([^.])\.\.(?!\.)/g,'$1.')}
